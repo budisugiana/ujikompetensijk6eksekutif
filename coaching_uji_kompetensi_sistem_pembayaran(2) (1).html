@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coaching Uji Kompetensi Sistem Pembayaran</title>
+<style>
+:root{
+  --primary:#0b5cab;--dark:#12304a;--light:#eef6ff;--accent:#f5a623;
+  --green:#16834b;--yellow:#d99a00;--red:#c62828;--bg:#f4f7fb;
+  --card:#fff;--text:#17212b;--muted:#64748b;--border:#dbe4ee;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+button,input,textarea,select{font:inherit}
+.app{display:flex;min-height:100vh}
+.sidebar{width:280px;background:linear-gradient(180deg,#092c49,#0b5cab);color:#fff;padding:20px;position:fixed;inset:0 auto 0 0;z-index:20;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:25px}
+.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:900}
+.brand h1{font-size:15px;margin:0}.brand span{font-size:11px;opacity:.75}
+.nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#dceeff;padding:12px 14px;border-radius:10px;margin:4px 0;cursor:pointer}
+.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:#fff}
+.main{margin-left:280px;width:calc(100% - 280px);min-width:0}
+.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+.topbar h2{margin:0;font-size:20px}.mobile-menu{display:none}
+.container{max-width:1400px;margin:auto;padding:28px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#0b5cab,#12304a);color:#fff;border-radius:18px;padding:28px;margin-bottom:22px}
+.hero h2{margin:0 0 8px;font-size:28px}.hero p{margin:0;max-width:850px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(20,50,80,.05)}
+.stat strong{font-size:27px;display:block;color:var(--dark)}.stat span{font-size:13px;color:var(--muted)}
+.section{margin-top:22px}.section h3{margin:0 0 12px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th,td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
+th{background:#f1f6fb;color:var(--dark);font-size:13px}
+.badge{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.green{background:#e7f6ed;color:var(--green)}.yellow{background:#fff6d8;color:#946800}.red{background:#fdeaea;color:var(--red)}.blue{background:#e7f1ff;color:#07539e}
+.unit{border-left:5px solid var(--primary)}
+.kuk{margin:8px 0;padding:12px;background:#f8fafc;border-radius:10px}
+.kuk b{color:var(--primary)}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
+.tabs button{white-space:nowrap;border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:9px;cursor:pointer}
+.tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+textarea,input,select{width:100%;border:1px solid var(--border);border-radius:9px;padding:11px;background:#fff}
+textarea{min-height:130px;resize:vertical}
+.btn{border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:700}
+.btn-primary{background:var(--primary);color:#fff}.btn-secondary{background:#eaf2fa;color:var(--dark)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.flash{padding:12px 15px;border-radius:10px;background:#fff8df;border:1px solid #f2d77a}
+.score{font-size:34px;font-weight:900;color:var(--primary)}
+.question{border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;margin-bottom:12px}
+.question small{color:var(--muted)}.question h4{margin:6px 0}
+.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.check input{width:auto;margin-top:5px}
+.footer{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}.mobile-menu{display:inline-flex;border:0;background:transparent;font-size:23px;cursor:pointer}
+ .topbar{padding:0 16px}.container{padding:16px}.hero{padding:21px}.hero h2{font-size:22px}
+ .grid{grid-template-columns:1fr 1fr}.topbar h2{font-size:16px}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="logo">SP</div><div><h1>COACHING UJI KOMPETENSI</h1><span>Sistem Pembayaran • KKNI Kualifikasi 6</span></div></div>
+  <nav class="nav">
+    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+    <button onclick="showPage('map',this)">🧭 Competency Map</button>
+    <button onclick="showPage('portfolio',this)">📁 Portfolio Evidence</button>
+    <button onclick="showPage('questions',this)">🎯 Cara Menjawab</button>
+    <button onclick="showPage('simulation',this)">🎤 Mock Assessment</button>
+    <button onclick="showPage('scoring',this)">📊 Penilaian</button>
+    <button onclick="showPage('checklist',this)">✅ Final Checklist</button>
+  </nav>
+</aside>
+
+<main class="main">
+<header class="topbar"><div><button class="mobile-menu" onclick="toggleSide()">☰</button> <h2 style="display:inline">Coach Sistem Pembayaran</h2></div><span class="badge blue">H-3 • Wawancara Portofolio</span></header>
+
+<div class="container">
+<section id="dashboard" class="page active">
+<div class="hero">
+<h2>Jangan berusaha terlihat pintar. Tunjukkan bahwa Anda kompeten.</h2>
+<p>Latihan diarahkan pada pembuktian kompetensi melalui Knowledge, Skill, Attitude dan Evidence dengan pola CLAIM → EVIDENCE → VALIDATION.</p>
+</div>
+<div class="grid">
+<div class="card stat"><strong>3</strong><span>Skema referensi asesmen mandiri</span></div>
+<div class="card stat"><strong>13</strong><span>Unit kompetensi yang teridentifikasi dari 3 dokumen</span></div>
+<div class="card stat"><strong>50</strong><span>Skor maksimum evaluasi jawaban</span></div>
+<div class="card stat"><strong>8</strong><span>Level probing asesor</span></div>
+</div>
+<div class="section grid">
+<div class="card unit"><h3>PUT • Cash Handling</h3><p>Fokus: kebijakan pengelolaan kas, pelaporan BI, supervisi kas.</p><span class="badge blue">SKSP/07/PUTB-06/LSP-SPI/2025</span></div>
+<div class="card unit"><h3>PTD • Transfer Dana</h3><p>Fokus: kebijakan transfer kredit/debit, cek-BG, kas, dan sistem pembayaran ritel industri.</p><span class="badge blue">SKSP/05/PTDB-06/LSP-SPI/2025</span></div>
+<div class="card unit"><h3>STF • Trade Finance</h3><p>Fokus: trade finance, transfer, tresuri, risiko, tata kelola dan kepatuhan.</p><span class="badge blue">SKSP/11/TF-06/LSP-SPI/2025</span></div>
+<div class="card"><h3>Metode Jawab</h3><p><b>STAR + Risk + Control + Evidence</b></p><p class="flash">Selalu jelaskan kontribusi pribadi: “Apa yang saya lakukan?” bukan hanya “apa yang kami lakukan?”.</p></div>
+</div>
+</section>
+
+<section id="map" class="page">
+<h2>Competency Map</h2>
+<div class="tabs">
+<button class="active" onclick="filterUnit('all',this)">Semua</button>
+<button onclick="filterUnit('PUT',this)">PUT</button>
+<button onclick="filterUnit('PTD',this)">PTD</button>
+<button onclick="filterUnit('STF',this)">STF</button>
+</div>
+<div id="unitList"></div>
+</section>
+
+<section id="portfolio" class="page">
+<h2>Portfolio Evidence Matrix</h2>
+<p>Gunakan bukti yang benar-benar tersedia. Validitas, keaslian, kemutakhiran dan kecukupan harus dapat dijelaskan.</p>
+<div class="card">
+<label>Nama bukti<input id="evName" placeholder="Contoh: Monitoring Pagu Kas Cabang BNI Wide"></label><br>
+<label>Unit / KUK<input id="evKuk" placeholder="Contoh: PUT Unit 1 – Elemen 2"></label><br>
+<label>Peran pribadi<input id="evRole" placeholder="Apa kontribusi Anda?"></label><br>
+<label>Catatan verifikasi<textarea id="evNote" placeholder="Mengapa bukti ini valid, authentic, current dan sufficient?"></textarea></label>
+<div class="actions"><button class="btn btn-primary" onclick="addEvidence()">+ Tambah Bukti</button><button class="btn btn-secondary" onclick="clearEvidence()">Reset</button></div>
+</div>
+<div class="section table-wrap"><table><thead><tr><th>Bukti</th><th>KUK</th><th>Peran</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="evTable"></tbody></table></div>
+</section>
+
+<section id="questions" class="page">
+<h2>🎯 Belajar Cara Menjawab Asesor</h2>
+<div class="hero" style="margin-bottom:16px">
+<h2 style="font-size:22px">Jangan hafalkan jawaban. Hafalkan POLANYA.</h2>
+<p>Untuk setiap KUK, gunakan pola sederhana: <b>KASUS → PERAN → TINDAKAN → DASAR → RISIKO → KONTROL → HASIL → BUKTI</b>.</p>
+</div>
+
+<div class="card">
+<h3>🧠 Rumus Jawaban 8 Langkah</h3>
+<div class="table-wrap"><table style="min-width:650px">
+<thead><tr><th>Langkah</th><th>Yang Anda jawab</th><th>Contoh kalimat</th></tr></thead>
+<tbody>
+<tr><td><b>1. KASUS</b></td><td>Situasi nyata</td><td>"Pada saat saya menangani..."</td></tr>
+<tr><td><b>2. PERAN</b></td><td>Peran pribadi</td><td>"Peran saya pada saat itu adalah..."</td></tr>
+<tr><td><b>3. TINDAKAN</b></td><td>Apa yang Anda lakukan</td><td>"Yang saya lakukan pertama..."</td></tr>
+<tr><td><b>4. DASAR</b></td><td>SOP/ketentuan</td><td>"Saya mengacu pada..."</td></tr>
+<tr><td><b>5. RISIKO</b></td><td>Risiko yang diperhatikan</td><td>"Risiko yang saya antisipasi..."</td></tr>
+<tr><td><b>6. KONTROL</b></td><td>Pengendalian</td><td>"Untuk mengendalikan risiko tersebut..."</td></tr>
+<tr><td><b>7. HASIL</b></td><td>Outcome</td><td>"Hasilnya..."</td></tr>
+<tr><td><b>8. BUKTI</b></td><td>Evidence</td><td>"Bukti yang dapat saya tunjukkan..."</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="section grid">
+<div class="card"><h3>❓ Jika asesor bertanya "APA?"</h3><p>Jelaskan <b>apa pekerjaan/kasusnya</b>.</p><p class="flash">Jangan langsung masuk teori.</p></div>
+<div class="card"><h3>❓ Jika "BAGAIMANA?"</h3><p>Jelaskan <b>urutan tindakan Anda</b>.</p><p class="flash">Gunakan kata: pertama → kemudian → setelah itu → terakhir.</p></div>
+<div class="card"><h3>❓ Jika "MENGAPA?"</h3><p>Hubungkan dengan <b>dasar, risiko dan tujuan</b>.</p><p class="flash">"Karena untuk memastikan..."</p></div>
+<div class="card"><h3>❓ Jika "BUKTINYA?"</h3><p>Sebutkan <b>dokumen/evidence</b>.</p><p class="flash">Jangan menyebut bukti yang tidak Anda miliki.</p></div>
+</div>
+
+<div class="section card">
+<h3>🔁 Pola Probing Asesor</h3>
+<div class="table-wrap"><table style="min-width:600px">
+<thead><tr><th>Asesor</th><th>Anda harus masuk ke...</th></tr></thead>
+<tbody>
+<tr><td>"Ceritakan..."</td><td><b>KASUS + PERAN</b></td></tr>
+<tr><td>"Bagaimana Anda melakukannya?"</td><td><b>TINDAKAN</b></td></tr>
+<tr><td>"Apa dasarnya?"</td><td><b>DASAR / SOP / KETENTUAN</b></td></tr>
+<tr><td>"Apa risikonya?"</td><td><b>RISIKO</b></td></tr>
+<tr><td>"Bagaimana mengendalikannya?"</td><td><b>KONTROL</b></td></tr>
+<tr><td>"Apa hasilnya?"</td><td><b>HASIL</b></td></tr>
+<tr><td>"Apa buktinya?"</td><td><b>BUKTI</b></td></tr>
+<tr><td>"Apa yang Anda lakukan sendiri?"</td><td><b>PERAN PRIBADI</b></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="section card">
+<h3>📚 Contoh KUK → Pertanyaan → Pola Jawaban</h3>
+<p>Gunakan contoh ini sebagai template. Tidak perlu menghafalkan kalimatnya.</p>
+<div class="table-wrap"><table style="min-width:900px">
+<thead><tr><th>Area</th><th>Contoh pertanyaan asesor</th><th>Arah jawaban</th></tr></thead>
+<tbody>
+<tr><td><b>PUT</b><br>Pengelolaan Kas</td><td>"Ceritakan saat Anda merumuskan strategi pengelolaan kas."</td><td>KASUS → PERAN → DATA → TINDAKAN → DASAR → HASIL → BUKTI</td></tr>
+<tr><td><b>PUT</b><br>Risiko Kas</td><td>"Risiko apa yang Anda identifikasi dan bagaimana mitigasinya?"</td><td>RISIKO → DAMPAK → KONTROL → MONITORING → BUKTI</td></tr>
+<tr><td><b>PUT</b><br>Supervisi Kas</td><td>"Bagaimana Anda melakukan supervisi pengelolaan kas?"</td><td>OBJEK SUPERVISI → CHECK → EXCEPTION → TINDAK LANJUT → BUKTI</td></tr>
+<tr><td><b>PTD</b><br>Transfer Kredit/Debit</td><td>"Bagaimana Anda memastikan pemrosesan transfer sesuai ketentuan?"</td><td>PROSES → CHECK → DASAR → RISIKO → CONTROL → HASIL</td></tr>
+<tr><td><b>PTD</b><br>Cek & BG</td><td>"Apa yang Anda lakukan jika menemukan ketidaksesuaian dalam pemrosesan cek/BG?"</td><td>EXCEPTION → VALIDASI → DASAR → TINDAKAN → ESKALASI → HASIL</td></tr>
+<tr><td><b>PTD</b><br>Sistem Pembayaran Ritel</td><td>"Bagaimana Anda menangani kondisi tidak normal atau darurat?"</td><td>KONDISI → DAMPAK → BCP/CONTROL → KOORDINASI → RECOVERY → BUKTI</td></tr>
+<tr><td><b>STF</b><br>Trade Finance</td><td>"Bagaimana Anda memvalidasi transaksi atau dokumen trade finance?"</td><td>DOKUMEN → CHECK → DISCREPANCY → DASAR → KEPUTUSAN → BUKTI</td></tr>
+<tr><td><b>STF</b><br>Transfer</td><td>"Bagaimana Anda melakukan supervisi transfer kredit/debit?"</td><td>SUPERVISI → TEMUAN → RISIKO → TINDAK LANJUT → EVALUASI → BUKTI</td></tr>
+<tr><td><b>STF</b><br>Tresuri</td><td>"Bagaimana Anda mengelola risiko operasional pembayaran transaksi tresuri?"</td><td>RISIKO → IDENTIFIKASI → MITIGASI → MONITORING → EVALUASI → BUKTI</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="section card">
+<h3>🚨 5 Kesalahan yang Harus Dihindari</h3>
+<div class="grid">
+<div><b>1. Terlalu teoritis</b><p>Asesor bertanya pengalaman, tetapi Anda menjawab definisi.</p></div>
+<div><b>2. Menggunakan "kami" terus</b><p>Asesor ingin mengetahui kontribusi pribadi Anda.</p></div>
+<div><b>3. Tidak menjelaskan alasan</b><p>Selalu siap menjawab "mengapa?".</p></div>
+<div><b>4. Tidak punya bukti</b><p>Pastikan evidence dapat diverifikasi.</p></div>
+<div><b>5. Jawaban melebar</b><p>Kembali ke KUK dan kasus yang ditanyakan.</p></div>
+</div>
+</div>
+
+<div class="section card" style="background:#eef8f2;border-color:#bfe4ce">
+<h3>⭐ Kalimat Pembuka yang Aman</h3>
+<p style="font-size:18px"><b>"Baik, saya akan menjelaskan berdasarkan pengalaman yang pernah saya lakukan. Pada saat itu kondisinya..., peran saya..., kemudian tindakan yang saya lakukan..."</b></p>
+<p>Setelah itu lanjutkan dengan <b>dasar → risiko → kontrol → hasil → bukti</b>.</p>
+</div>
+</section>
+
+<section id="simulation" class="page">
+<h2>Mock Assessment</h2>
+<div class="card">
+<div class="badge blue">QUESTION 1 • APPLICATION + EVIDENCE</div>
+<h3>Ceritakan satu pekerjaan/kasus Sistem Pembayaran yang benar-benar Anda lakukan dan paling relevan dengan kompetensi yang Anda ajukan.</h3>
+<p><b>Jangan menjawab teori.</b> Jelaskan situasi, tanggung jawab pribadi, tindakan, risiko, kontrol, hasil dan bukti.</p>
+<textarea id="answer" placeholder="Jawab seolah-olah Anda sedang diwawancarai asesor..."></textarea>
+<div class="actions"><button class="btn btn-primary" onclick="evaluateAnswer()">Evaluasi Jawaban</button><button class="btn btn-secondary" onclick="document.getElementById('answer').value=''">Bersihkan</button></div>
+<div id="feedback" class="section"></div>
+</div>
+</section>
+
+<section id="scoring" class="page">
+<h2>Scorecard Jawaban</h2>
+<div class="card"><div class="score" id="totalScore">0 / 50</div><p id="classification">Belum dinilai</p>
+<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Score</th><th>Catatan</th></tr></thead><tbody id="scoreTable"></tbody></table></div></div>
+</section>
+
+<section id="checklist" class="page">
+<h2>Final Readiness Checklist</h2>
+<div class="card" id="checklistBox"></div>
+<div class="section card"><h3>Strategi 3 Hari</h3>
+<div class="grid">
+<div><b>HARI 1 — MAP THE STANDARD</b><p>SKKNI → Unit → Elemen → KUK → regulasi → istilah → proses.</p></div>
+<div><b>HARI 2 — MAP MY EXPERIENCE</b><p>Pengalaman → kasus → tugas → risiko → kontrol → keputusan → bukti.</p></div>
+<div><b>HARI 3 — MOCK ASSESSMENT</b><p>Question → Answer → Probing → Validation → Evaluation.</p></div>
+</div></div>
+</section>
+</div>
+<div class="footer">Coaching Uji Kompetensi Sistem Pembayaran • Responsive HTML untuk HP & Laptop • Berbasis materi asesmen mandiri yang tersedia</div>
+</main>
+</div>
+
+<script>
+const units=[
+{g:'PUT',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',items:[
+'Menetapkan strategi pengelolaan kas: merumuskan, menetapkan, mengevaluasi strategi.',
+'Melakukan pengendalian risiko pengelolaan kas: identifikasi risiko, strategi kontrol, evaluasi kontrol.'
+]},
+{g:'PUT',code:'K.66SPP03.006.2',title:'Menyampaikan Laporan Penyetoran dan/atau Penarikan Uang di Bank Indonesia',items:[
+'Menyusun rekapitulasi data kebutuhan kas.',
+'Menyampaikan laporan posisi likuiditas kas harian.',
+'Menyampaikan laporan proyeksi kebutuhan kas bulanan.'
+]},
+{g:'PUT',code:'K.66SPP03.008.2',title:'Melakukan Supervisi Pengelolaan Kas',items:[
+'Supervisi layanan kas.',
+'Supervisi pemrosesan uang.',
+'Supervisi pengelolaan uang di khazanah.',
+'Supervisi pick up/delivery service.',
+'Supervisi penyetoran/penarikan uang di Bank Indonesia.',
+'Supervisi cash replenishment.'
+]},
+{g:'PTD',code:'K.66SPP01.006.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',items:[
+'Menyusun, menetapkan, menerapkan, mengevaluasi dan mengkinikan kebijakan operasional serta risiko transfer kredit/debit.'
+]},
+{g:'PTD',code:'K.66SPP01.007.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Cek dan Bilyet Giro',items:[
+'Menyusun, menetapkan, menerapkan, mengevaluasi dan mengkinikan kebijakan transaksi cek/BG serta penatausahaannya.'
+]},
+{g:'PTD',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',items:[
+'Menetapkan strategi dan pengendalian risiko pengelolaan kas.'
+]},
+{g:'PTD',code:'K.66SPP04.017.2',title:'Menetapkan Kebijakan dan Rencana Kerja Operasional Sistem Pembayaran Ritel Industri',items:[
+'Kebijakan normal/tidak normal/darurat disiapkan, disusun, ditetapkan dan dievaluasi.',
+'Rencana kerja disusun, ditetapkan dan dievaluasi.'
+]},
+{g:'STF',code:'K.66SPP07.020.2',title:'Mengelola Proses Pembayaran dan Penerimaan Pembayaran dengan Instrumen Trade Finance',items:[
+'Validasi penerbitan/perubahan/penerusan, klaim, pengujian dokumen, akseptasi dan pembayaran.',
+'Validasi instruksi, akseptasi dan pembayaran documentary collection.',
+'Penyelesaian masalah internal/eksternal transaksi trade finance.'
+]},
+{g:'STF',code:'K.66SPP01.004.2',title:'Melakukan Supervisi atas Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',items:[
+'Supervisi, tindak lanjut, administrasi, evaluasi dan pelaporan hasil supervisi.',
+'Identifikasi risiko, mitigasi risiko dan evaluasi penerapan mitigasi.'
+]},
+{g:'STF',code:'K.66SPP06.006.2',title:'Mengelola Operasional Pembayaran Transaksi Tresuri',items:[
+'Kebijakan/rencana kerja, budget dan progress operasional pembayaran tresuri.',
+'BCP untuk kondisi tidak normal/darurat.',
+'Risiko operasional, tata kelola, kepatuhan, evaluasi dan tindak lanjut.'
+]}
+];
+let evidence=JSON.parse(localStorage.getItem('evidenceSP')||'[]');
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ document.getElementById('sidebar').classList.remove('open');
+ if(id==='map')renderUnits('all'); if(id==='portfolio')renderEvidence(); if(id==='checklist')renderChecklist();
+}
+function toggleSide(){document.getElementById('sidebar').classList.toggle('open')}
+function filterUnit(g,btn){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderUnits(g)}
+function renderUnits(g){
+ const list=document.getElementById('unitList'); list.innerHTML='';
+ units.filter(u=>g==='all'||u.g===g).forEach((u,i)=>{
+  list.innerHTML+=`<div class="card unit" style="margin-bottom:12px"><span class="badge blue">${u.g}</span> <span class="badge">${u.code}</span><h3>${u.title}</h3>${u.items.map((x,j)=>`<div class="kuk"><b>Aspek ${j+1}</b> — ${x}</div>`).join('')}</div>`;
+ });
+}
+function addEvidence(){
+ const x={name:evName.value,kuk:evKuk.value,role:evRole.value,note:evNote.value};
+ if(!x.name||!x.kuk||!x.role){alert('Isi minimal Nama Bukti, KUK dan Peran pribadi.');return}
+ evidence.push(x);localStorage.setItem('evidenceSP',JSON.stringify(evidence));renderEvidence();
+ ['evName','evKuk','evRole','evNote'].forEach(id=>document.getElementById(id).value='');
+}
+function renderEvidence(){
+ evTable.innerHTML=evidence.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.kuk)}</td><td>${esc(x.role)}</td><td>${esc(x.note)}</td><td><button class="btn btn-secondary" onclick="delEvidence(${i})">Hapus</button></td></tr>`).join('')||'<tr><td colspan="5">Belum ada bukti yang ditambahkan.</td></tr>';
+}
+function delEvidence(i){evidence.splice(i,1);localStorage.setItem('evidenceSP',JSON.stringify(evidence));renderEvidence()}
+function clearEvidence(){['evName','evKuk','evRole','evNote'].forEach(id=>document.getElementById(id).value='')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function evaluateAnswer(){
+ const a=document.getElementById('answer').value.trim();
+ if(a.length<30){feedback.innerHTML='<div class="flash">Jawaban masih terlalu singkat. Berikan contoh nyata dan kontribusi pribadi Anda.</div>';return}
+ const lower=a.toLowerCase();
+ const keys=[['Situation',['saat','ketika','periode','kasus']],['Task',['tanggung jawab','bertanggung','tugas','peran']],['Action',['saya melakukan','saya melakukan','langkah','memeriksa','menyusun','monitoring']],['Result',['hasil','selesai','meningkat','tercapai','ditemukan']],['Risk',['risiko','risk']],['Control',['kontrol','pengendalian','mitigasi']],['Evidence',['bukti','dokumen','surat','laporan','notulen']]];
+ let found=0;
+ const rows=keys.map(k=>{const ok=k[1].some(w=>lower.includes(w));if(ok)found++;return `<tr><td>${k[0]}</td><td>${ok?5:2}</td><td>${ok?'Terlihat dalam jawaban':'Perlu diperjelas dengan contoh konkret'}</td></tr>`}).join('');
+ let total=found*5+(7-found)*2;
+ total=Math.min(50,Math.round(total*50/49));
+ totalScore.textContent=total+' / 50';
+ classification.textContent=total>=40?'🟢 KUAT':total>=30?'🟡 PERLU DIPERDALAM':'🔴 BELUM MEMBUKTIKAN KOMPETENSI';
+ scoreTable.innerHTML=rows+`<tr><th>Total</th><th>${total}</th><th>${total>=40?'Jawaban cukup kuat, tetap siapkan bukti dan probing lanjutan.':'Perkuat STAR + Risk + Control + Evidence.'}</th></tr>`;
+ feedback.innerHTML=`<div class="card"><h3>Feedback Coach</h3><p>Jawaban Anda terdeteksi memiliki <b>${found}/7</b> unsur pembuktian utama.</p><p><b>Langkah berikutnya:</b> asesor kemungkinan akan menggali kontribusi pribadi, dasar tindakan, risiko, kontrol dan bukti.</p><button class="btn btn-primary" onclick="showPage('scoring')">Lihat Scorecard</button></div>`;
+}
+function renderChecklist(){
+ const items=['Apa unit kompetensi yang saya ikuti?','Apa elemen dan KUK pentingnya?','Apa pekerjaan saya yang relevan?','Apa kontribusi pribadi saya?','Apa bukti portofolio saya?','Apa regulasi/SOP yang menjadi dasar?','Apa risiko pekerjaan saya?','Apa kontrol yang saya lakukan?','Apa contoh kasus nyata yang pernah saya tangani?','Apa keputusan yang pernah saya ambil?','Apa hasil pekerjaan saya?','Apa improvement yang saya lakukan?','Bagaimana membuktikan pekerjaan benar-benar saya lakukan?','Bagaimana menjawab “mengapa?”','Bagaimana menjawab “bagaimana jika?”','Bagaimana menghadapi probing asesor?'];
+ checklistBox.innerHTML=items.map((x,i)=>`<label class="check"><input type="checkbox" onchange="saveCheck(${i},this.checked)"> <span>${x}</span></label>`).join('');
+ const saved=JSON.parse(localStorage.getItem('checkSP')||'[]');document.querySelectorAll('#checklistBox input').forEach((x,i)=>x.checked=!!saved[i]);
+}
+function saveCheck(i,v){const a=JSON.parse(localStorage.getItem('checkSP')||'[]');a[i]=v;localStorage.setItem('checkSP',JSON.stringify(a))}
+renderUnits('all');renderEvidence();renderChecklist();
+</script>
+</body>
+</html>
