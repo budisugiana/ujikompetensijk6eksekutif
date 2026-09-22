@@ -1,344 +1,1663 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coaching Uji Kompetensi Sistem Pembayaran</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{
-  --primary:#0b5cab;--dark:#12304a;--light:#eef6ff;--accent:#f5a623;
-  --green:#16834b;--yellow:#d99a00;--red:#c62828;--bg:#f4f7fb;
-  --card:#fff;--text:#17212b;--muted:#64748b;--border:#dbe4ee;
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-button,input,textarea,select{font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{width:280px;background:linear-gradient(180deg,#092c49,#0b5cab);color:#fff;padding:20px;position:fixed;inset:0 auto 0 0;z-index:20;overflow:auto}
-.brand{display:flex;gap:12px;align-items:center;margin-bottom:25px}
-.logo{width:44px;height:44px;border-radius:12px;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:900}
-.brand h1{font-size:15px;margin:0}.brand span{font-size:11px;opacity:.75}
-.nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#dceeff;padding:12px 14px;border-radius:10px;margin:4px 0;cursor:pointer}
-.nav button:hover,.nav button.active{background:rgba(255,255,255,.15);color:#fff}
-.main{margin-left:280px;width:calc(100% - 280px);min-width:0}
-.topbar{height:72px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
-.topbar h2{margin:0;font-size:20px}.mobile-menu{display:none}
-.container{max-width:1400px;margin:auto;padding:28px}
-.page{display:none}.page.active{display:block}
-.hero{background:linear-gradient(135deg,#0b5cab,#12304a);color:#fff;border-radius:18px;padding:28px;margin-bottom:22px}
-.hero h2{margin:0 0 8px;font-size:28px}.hero p{margin:0;max-width:850px;opacity:.9}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:20px;box-shadow:0 4px 15px rgba(20,50,80,.05)}
-.stat strong{font-size:27px;display:block;color:var(--dark)}.stat span{font-size:13px;color:var(--muted)}
-.section{margin-top:22px}.section h3{margin:0 0 12px}
-.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px;background:#fff}
-table{width:100%;border-collapse:collapse;min-width:780px}
-th,td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
-th{background:#f1f6fb;color:var(--dark);font-size:13px}
-.badge{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
-.green{background:#e7f6ed;color:var(--green)}.yellow{background:#fff6d8;color:#946800}.red{background:#fdeaea;color:var(--red)}.blue{background:#e7f1ff;color:#07539e}
-.unit{border-left:5px solid var(--primary)}
-.kuk{margin:8px 0;padding:12px;background:#f8fafc;border-radius:10px}
-.kuk b{color:var(--primary)}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px}
-.tabs button{white-space:nowrap;border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:9px;cursor:pointer}
-.tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-textarea,input,select{width:100%;border:1px solid var(--border);border-radius:9px;padding:11px;background:#fff}
-textarea{min-height:130px;resize:vertical}
-.btn{border:0;border-radius:9px;padding:10px 15px;cursor:pointer;font-weight:700}
-.btn-primary{background:var(--primary);color:#fff}.btn-secondary{background:#eaf2fa;color:var(--dark)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.flash{padding:12px 15px;border-radius:10px;background:#fff8df;border:1px solid #f2d77a}
-.score{font-size:34px;font-weight:900;color:var(--primary)}
-.question{border:1px solid var(--border);border-radius:14px;padding:18px;background:#fff;margin-bottom:12px}
-.question small{color:var(--muted)}.question h4{margin:6px 0}
-.check{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.check input{width:auto;margin-top:5px}
-.footer{padding:25px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
- .sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%}.mobile-menu{display:inline-flex;border:0;background:transparent;font-size:23px;cursor:pointer}
- .topbar{padding:0 16px}.container{padding:16px}.hero{padding:21px}.hero h2{font-size:22px}
- .grid{grid-template-columns:1fr 1fr}.topbar h2{font-size:16px}
-}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;background:#fafafa}
+img{max-width:100%}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">SP</div><div><h1>COACHING UJI KOMPETENSI</h1><span>Sistem Pembayaran • KKNI Kualifikasi 6</span></div></div>
-  <nav class="nav">
-    <button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-    <button onclick="showPage('map',this)">🧭 Competency Map</button>
-    <button onclick="showPage('portfolio',this)">📁 Portfolio Evidence</button>
-    <button onclick="showPage('questions',this)">🎯 Cara Menjawab</button>
-    <button onclick="showPage('simulation',this)">🎤 Mock Assessment</button>
-    <button onclick="showPage('scoring',this)">📊 Penilaian</button>
-    <button onclick="showPage('checklist',this)">✅ Final Checklist</button>
-  </nav>
-</aside>
-
-<main class="main">
-<header class="topbar"><div><button class="mobile-menu" onclick="toggleSide()">☰</button> <h2 style="display:inline">Coach Sistem Pembayaran</h2></div><span class="badge blue">H-3 • Wawancara Portofolio</span></header>
-
-<div class="container">
-<section id="dashboard" class="page active">
-<div class="hero">
-<h2>Asesor mengkonfirmasi dokumen portofolio yang dipload melalui sesi uji wawancara</h2>
-<p>Latihan diarahkan pada pembuktian kompetensi melalui Knowledge, Skill, Attitude dan Evidence dengan pola CLAIM → EVIDENCE → VALIDATION.</p>
-</div>
-<div class="grid">
-<div class="card stat"><strong>3</strong><span>Skema referensi asesmen mandiri</span></div>
-<div class="card stat"><strong>13</strong><span>Unit kompetensi yang teridentifikasi dari 3 dokumen</span></div>
-<div class="card stat"><strong>50</strong><span>Skor maksimum evaluasi jawaban</span></div>
-<div class="card stat"><strong>8</strong><span>Level probing asesor</span></div>
-</div>
-<div class="section grid">
-<div class="card unit"><h3>PUT • Cash Handling</h3><p>Fokus: kebijakan pengelolaan kas, pelaporan BI, supervisi kas.</p><span class="badge blue">SKSP/07/PUTB-06/LSP-SPI/2025</span></div>
-<div class="card unit"><h3>PTD • Transfer Dana</h3><p>Fokus: kebijakan transfer kredit/debit, cek-BG, kas, dan sistem pembayaran ritel industri.</p><span class="badge blue">SKSP/05/PTDB-06/LSP-SPI/2025</span></div>
-<div class="card unit"><h3>STF • Trade Finance</h3><p>Fokus: trade finance, transfer, tresuri, risiko, tata kelola dan kepatuhan.</p><span class="badge blue">SKSP/11/TF-06/LSP-SPI/2025</span></div>
-<div class="card"><h3>Metode Jawab</h3><p><b>STAR + Risk + Control + Evidence</b></p><p class="flash">Selalu jelaskan kontribusi pribadi: “Apa yang saya lakukan?” bukan hanya “apa yang kami lakukan?”.</p></div>
-</div>
-</section>
-
-<section id="map" class="page">
-<h2>Competency Map</h2>
-<div class="tabs">
-<button class="active" onclick="filterUnit('all',this)">Semua</button>
-<button onclick="filterUnit('PUT',this)">PUT</button>
-<button onclick="filterUnit('PTD',this)">PTD</button>
-<button onclick="filterUnit('STF',this)">STF</button>
-</div>
-<div id="unitList"></div>
-</section>
-
-<section id="portfolio" class="page">
-<h2>Portfolio Evidence Matrix</h2>
-<p>Gunakan bukti yang benar-benar tersedia. Validitas, keaslian, kemutakhiran dan kecukupan harus dapat dijelaskan.</p>
-<div class="card">
-<label>Nama bukti<input id="evName" placeholder="Contoh: Monitoring Pagu Kas Cabang BNI Wide"></label><br>
-<label>Unit / KUK<input id="evKuk" placeholder="Contoh: PUT Unit 1 – Elemen 2"></label><br>
-<label>Peran pribadi<input id="evRole" placeholder="Apa kontribusi Anda?"></label><br>
-<label>Catatan verifikasi<textarea id="evNote" placeholder="Mengapa bukti ini valid, authentic, current dan sufficient?"></textarea></label>
-<div class="actions"><button class="btn btn-primary" onclick="addEvidence()">+ Tambah Bukti</button><button class="btn btn-secondary" onclick="clearEvidence()">Reset</button></div>
-</div>
-<div class="section table-wrap"><table><thead><tr><th>Bukti</th><th>KUK</th><th>Peran</th><th>Catatan</th><th>Aksi</th></tr></thead><tbody id="evTable"></tbody></table></div>
-</section>
-
-<section id="questions" class="page">
-<h2>🎯 Belajar Cara Menjawab Asesor</h2>
-<div class="hero" style="margin-bottom:16px">
-<h2 style="font-size:22px">Jangan hafalkan jawaban. Hafalkan POLANYA.</h2>
-<p>Untuk setiap KUK, gunakan pola sederhana: <b>KASUS → PERAN → TINDAKAN → DASAR → RISIKO → KONTROL → HASIL → BUKTI</b>.</p>
-</div>
-
-<div class="card">
-<h3>🧠 Rumus Jawaban 8 Langkah</h3>
-<div class="table-wrap"><table style="min-width:650px">
-<thead><tr><th>Langkah</th><th>Yang Anda jawab</th><th>Contoh kalimat</th></tr></thead>
-<tbody>
-<tr><td><b>1. KASUS</b></td><td>Situasi nyata</td><td>"Pada saat saya menangani..."</td></tr>
-<tr><td><b>2. PERAN</b></td><td>Peran pribadi</td><td>"Peran saya pada saat itu adalah..."</td></tr>
-<tr><td><b>3. TINDAKAN</b></td><td>Apa yang Anda lakukan</td><td>"Yang saya lakukan pertama..."</td></tr>
-<tr><td><b>4. DASAR</b></td><td>SOP/ketentuan</td><td>"Saya mengacu pada..."</td></tr>
-<tr><td><b>5. RISIKO</b></td><td>Risiko yang diperhatikan</td><td>"Risiko yang saya antisipasi..."</td></tr>
-<tr><td><b>6. KONTROL</b></td><td>Pengendalian</td><td>"Untuk mengendalikan risiko tersebut..."</td></tr>
-<tr><td><b>7. HASIL</b></td><td>Outcome</td><td>"Hasilnya..."</td></tr>
-<tr><td><b>8. BUKTI</b></td><td>Evidence</td><td>"Bukti yang dapat saya tunjukkan..."</td></tr>
-</tbody></table></div>
-</div>
-
-<div class="section grid">
-<div class="card"><h3>❓ Jika asesor bertanya "APA?"</h3><p>Jelaskan <b>apa pekerjaan/kasusnya</b>.</p><p class="flash">Jangan langsung masuk teori.</p></div>
-<div class="card"><h3>❓ Jika "BAGAIMANA?"</h3><p>Jelaskan <b>urutan tindakan Anda</b>.</p><p class="flash">Gunakan kata: pertama → kemudian → setelah itu → terakhir.</p></div>
-<div class="card"><h3>❓ Jika "MENGAPA?"</h3><p>Hubungkan dengan <b>dasar, risiko dan tujuan</b>.</p><p class="flash">"Karena untuk memastikan..."</p></div>
-<div class="card"><h3>❓ Jika "BUKTINYA?"</h3><p>Sebutkan <b>dokumen/evidence</b>.</p><p class="flash">Jangan menyebut bukti yang tidak Anda miliki.</p></div>
-</div>
-
-<div class="section card">
-<h3>🔁 Pola Probing Asesor</h3>
-<div class="table-wrap"><table style="min-width:600px">
-<thead><tr><th>Asesor</th><th>Anda harus masuk ke...</th></tr></thead>
-<tbody>
-<tr><td>"Ceritakan..."</td><td><b>KASUS + PERAN</b></td></tr>
-<tr><td>"Bagaimana Anda melakukannya?"</td><td><b>TINDAKAN</b></td></tr>
-<tr><td>"Apa dasarnya?"</td><td><b>DASAR / SOP / KETENTUAN</b></td></tr>
-<tr><td>"Apa risikonya?"</td><td><b>RISIKO</b></td></tr>
-<tr><td>"Bagaimana mengendalikannya?"</td><td><b>KONTROL</b></td></tr>
-<tr><td>"Apa hasilnya?"</td><td><b>HASIL</b></td></tr>
-<tr><td>"Apa buktinya?"</td><td><b>BUKTI</b></td></tr>
-<tr><td>"Apa yang Anda lakukan sendiri?"</td><td><b>PERAN PRIBADI</b></td></tr>
-</tbody></table></div>
-</div>
-
-<div class="section card">
-<h3>📚 Contoh KUK → Pertanyaan → Pola Jawaban</h3>
-<p>Gunakan contoh ini sebagai template. Tidak perlu menghafalkan kalimatnya.</p>
-<div class="table-wrap"><table style="min-width:900px">
-<thead><tr><th>Area</th><th>Contoh pertanyaan asesor</th><th>Arah jawaban</th></tr></thead>
-<tbody>
-<tr><td><b>PUT</b><br>Pengelolaan Kas</td><td>"Ceritakan saat Anda merumuskan strategi pengelolaan kas."</td><td>KASUS → PERAN → DATA → TINDAKAN → DASAR → HASIL → BUKTI</td></tr>
-<tr><td><b>PUT</b><br>Risiko Kas</td><td>"Risiko apa yang Anda identifikasi dan bagaimana mitigasinya?"</td><td>RISIKO → DAMPAK → KONTROL → MONITORING → BUKTI</td></tr>
-<tr><td><b>PUT</b><br>Supervisi Kas</td><td>"Bagaimana Anda melakukan supervisi pengelolaan kas?"</td><td>OBJEK SUPERVISI → CHECK → EXCEPTION → TINDAK LANJUT → BUKTI</td></tr>
-<tr><td><b>PTD</b><br>Transfer Kredit/Debit</td><td>"Bagaimana Anda memastikan pemrosesan transfer sesuai ketentuan?"</td><td>PROSES → CHECK → DASAR → RISIKO → CONTROL → HASIL</td></tr>
-<tr><td><b>PTD</b><br>Cek & BG</td><td>"Apa yang Anda lakukan jika menemukan ketidaksesuaian dalam pemrosesan cek/BG?"</td><td>EXCEPTION → VALIDASI → DASAR → TINDAKAN → ESKALASI → HASIL</td></tr>
-<tr><td><b>PTD</b><br>Sistem Pembayaran Ritel</td><td>"Bagaimana Anda menangani kondisi tidak normal atau darurat?"</td><td>KONDISI → DAMPAK → BCP/CONTROL → KOORDINASI → RECOVERY → BUKTI</td></tr>
-<tr><td><b>STF</b><br>Trade Finance</td><td>"Bagaimana Anda memvalidasi transaksi atau dokumen trade finance?"</td><td>DOKUMEN → CHECK → DISCREPANCY → DASAR → KEPUTUSAN → BUKTI</td></tr>
-<tr><td><b>STF</b><br>Transfer</td><td>"Bagaimana Anda melakukan supervisi transfer kredit/debit?"</td><td>SUPERVISI → TEMUAN → RISIKO → TINDAK LANJUT → EVALUASI → BUKTI</td></tr>
-<tr><td><b>STF</b><br>Tresuri</td><td>"Bagaimana Anda mengelola risiko operasional pembayaran transaksi tresuri?"</td><td>RISIKO → IDENTIFIKASI → MITIGASI → MONITORING → EVALUASI → BUKTI</td></tr>
-</tbody></table></div>
-</div>
-
-<div class="section card">
-<h3>🚨 5 Kesalahan yang Harus Dihindari</h3>
-<div class="grid">
-<div><b>1. Terlalu teoritis</b><p>Asesor bertanya pengalaman, tetapi Anda menjawab definisi.</p></div>
-<div><b>2. Menggunakan "kami" terus</b><p>Asesor ingin mengetahui kontribusi pribadi Anda.</p></div>
-<div><b>3. Tidak menjelaskan alasan</b><p>Selalu siap menjawab "mengapa?".</p></div>
-<div><b>4. Tidak punya bukti</b><p>Pastikan evidence dapat diverifikasi.</p></div>
-<div><b>5. Jawaban melebar</b><p>Kembali ke KUK dan kasus yang ditanyakan.</p></div>
-</div>
-</div>
-
-<div class="section card" style="background:#eef8f2;border-color:#bfe4ce">
-<h3>⭐ Kalimat Pembuka yang Aman</h3>
-<p style="font-size:18px"><b>"Baik, saya akan menjelaskan berdasarkan pengalaman yang pernah saya lakukan. Pada saat itu kondisinya..., peran saya..., kemudian tindakan yang saya lakukan..."</b></p>
-<p>Setelah itu lanjutkan dengan <b>dasar → risiko → kontrol → hasil → bukti</b>.</p>
-</div>
-</section>
-
-<section id="simulation" class="page">
-<h2>Mock Assessment</h2>
-<div class="card">
-<div class="badge blue">QUESTION 1 • APPLICATION + EVIDENCE</div>
-<h3>Ceritakan satu pekerjaan/kasus Sistem Pembayaran yang benar-benar Anda lakukan dan paling relevan dengan kompetensi yang Anda ajukan.</h3>
-<p><b>Jangan menjawab teori.</b> Jelaskan situasi, tanggung jawab pribadi, tindakan, risiko, kontrol, hasil dan bukti.</p>
-<textarea id="answer" placeholder="Jawab seolah-olah Anda sedang diwawancarai asesor..."></textarea>
-<div class="actions"><button class="btn btn-primary" onclick="evaluateAnswer()">Evaluasi Jawaban</button><button class="btn btn-secondary" onclick="document.getElementById('answer').value=''">Bersihkan</button></div>
-<div id="feedback" class="section"></div>
-</div>
-</section>
-
-<section id="scoring" class="page">
-<h2>Scorecard Jawaban</h2>
-<div class="card"><div class="score" id="totalScore">0 / 50</div><p id="classification">Belum dinilai</p>
-<div class="table-wrap"><table><thead><tr><th>Aspek</th><th>Score</th><th>Catatan</th></tr></thead><tbody id="scoreTable"></tbody></table></div></div>
-</section>
-
-<section id="checklist" class="page">
-<h2>Final Readiness Checklist</h2>
-<div class="card" id="checklistBox"></div>
-<div class="section card"><h3>Strategi 3 Hari</h3>
-<div class="grid">
-<div><b>HARI 1 — MAP THE STANDARD</b><p>SKKNI → Unit → Elemen → KUK → regulasi → istilah → proses.</p></div>
-<div><b>HARI 2 — MAP MY EXPERIENCE</b><p>Pengalaman → kasus → tugas → risiko → kontrol → keputusan → bukti.</p></div>
-<div><b>HARI 3 — MOCK ASSESSMENT</b><p>Question → Answer → Probing → Validation → Evaluation.</p></div>
-</div></div>
-</section>
-</div>
-<div class="footer">Coaching Uji Kompetensi Sistem Pembayaran • Responsive HTML untuk HP & Laptop • Berbasis materi asesmen mandiri yang tersedia</div>
-</main>
-</div>
-
+<title>Bekal Asesi Sistem Pembayaran</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <script>
-const units=[
-{g:'PUT',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',items:[
-'Menetapkan strategi pengelolaan kas: merumuskan, menetapkan, mengevaluasi strategi.',
-'Melakukan pengendalian risiko pengelolaan kas: identifikasi risiko, strategi kontrol, evaluasi kontrol.'
-]},
-{g:'PUT',code:'K.66SPP03.006.2',title:'Menyampaikan Laporan Penyetoran dan/atau Penarikan Uang di Bank Indonesia',items:[
-'Menyusun rekapitulasi data kebutuhan kas.',
-'Menyampaikan laporan posisi likuiditas kas harian.',
-'Menyampaikan laporan proyeksi kebutuhan kas bulanan.'
-]},
-{g:'PUT',code:'K.66SPP03.008.2',title:'Melakukan Supervisi Pengelolaan Kas',items:[
-'Supervisi layanan kas.',
-'Supervisi pemrosesan uang.',
-'Supervisi pengelolaan uang di khazanah.',
-'Supervisi pick up/delivery service.',
-'Supervisi penyetoran/penarikan uang di Bank Indonesia.',
-'Supervisi cash replenishment.'
-]},
-{g:'PTD',code:'K.66SPP01.006.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',items:[
-'Menyusun, menetapkan, menerapkan, mengevaluasi dan mengkinikan kebijakan operasional serta risiko transfer kredit/debit.'
-]},
-{g:'PTD',code:'K.66SPP01.007.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Cek dan Bilyet Giro',items:[
-'Menyusun, menetapkan, menerapkan, mengevaluasi dan mengkinikan kebijakan transaksi cek/BG serta penatausahaannya.'
-]},
-{g:'PTD',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',items:[
-'Menetapkan strategi dan pengendalian risiko pengelolaan kas.'
-]},
-{g:'PTD',code:'K.66SPP04.017.2',title:'Menetapkan Kebijakan dan Rencana Kerja Operasional Sistem Pembayaran Ritel Industri',items:[
-'Kebijakan normal/tidak normal/darurat disiapkan, disusun, ditetapkan dan dievaluasi.',
-'Rencana kerja disusun, ditetapkan dan dievaluasi.'
-]},
-{g:'STF',code:'K.66SPP07.020.2',title:'Mengelola Proses Pembayaran dan Penerimaan Pembayaran dengan Instrumen Trade Finance',items:[
-'Validasi penerbitan/perubahan/penerusan, klaim, pengujian dokumen, akseptasi dan pembayaran.',
-'Validasi instruksi, akseptasi dan pembayaran documentary collection.',
-'Penyelesaian masalah internal/eksternal transaksi trade finance.'
-]},
-{g:'STF',code:'K.66SPP01.004.2',title:'Melakukan Supervisi atas Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',items:[
-'Supervisi, tindak lanjut, administrasi, evaluasi dan pelaporan hasil supervisi.',
-'Identifikasi risiko, mitigasi risiko dan evaluasi penerapan mitigasi.'
-]},
-{g:'STF',code:'K.66SPP06.006.2',title:'Mengelola Operasional Pembayaran Transaksi Tresuri',items:[
-'Kebijakan/rencana kerja, budget dan progress operasional pembayaran tresuri.',
-'BCP untuk kondisi tidak normal/darurat.',
-'Risiko operasional, tata kelola, kepatuhan, evaluasi dan tindak lanjut.'
-]}
-];
-let evidence=JSON.parse(localStorage.getItem('evidenceSP')||'[]');
-
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
- if(btn)btn.classList.add('active');
- document.getElementById('sidebar').classList.remove('open');
- if(id==='map')renderUnits('all'); if(id==='portfolio')renderEvidence(); if(id==='checklist')renderChecklist();
+/* Tema bawaan: terang. Dipasang sedini mungkin agar tidak ada kedipan gelap. */
+(function(){var t=null;try{t=localStorage.getItem('bekalAsesiSP.v1.theme');}catch(e){}
+document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();
+</script>
+<style>
+:root{
+  --ink:#10202F; --ink-2:#47586A; --ink-3:#778693;
+  --ground:#EBEFF4; --surface:#FFFFFF; --surface-2:#F5F8FB; --surface-3:#EEF3F8;
+  --line:#D4DCE5; --line-strong:#B6C2CE;
+  --navy:#0D2134; --navy-2:#16344F;
+  --rail-ink:#C7D6E4; --rail-ink-2:#8FA6BC;
+  --gold:#8A6712; --gold-bright:#C39A32; --gold-soft:#F4E9CC; --gold-line:#D8BE76;
+  --good:#1C6A49; --good-bg:#E3F0E9; --good-line:#A9CFBC;
+  --warn:#88590A; --warn-bg:#FAEFD8; --warn-line:#E0C489;
+  --crit:#9A2323; --crit-bg:#F9E6E6; --crit-line:#E0AAAA;
+  --info:#1A4E86; --info-bg:#E5EDF7; --info-line:#AEC6E4;
+  --r:4px; --r-lg:8px;
+  --shadow:0 1px 2px rgba(13,33,52,.06), 0 6px 20px rgba(13,33,52,.07);
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
-function toggleSide(){document.getElementById('sidebar').classList.toggle('open')}
-function filterUnit(g,btn){document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderUnits(g)}
-function renderUnits(g){
- const list=document.getElementById('unitList'); list.innerHTML='';
- units.filter(u=>g==='all'||u.g===g).forEach((u,i)=>{
-  list.innerHTML+=`<div class="card unit" style="margin-bottom:12px"><span class="badge blue">${u.g}</span> <span class="badge">${u.code}</span><h3>${u.title}</h3>${u.items.map((x,j)=>`<div class="kuk"><b>Aspek ${j+1}</b> — ${x}</div>`).join('')}</div>`;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#E5EBF2; --ink-2:#A6B5C4; --ink-3:#7A8B9C;
+    --ground:#07121D; --surface:#0F1F2E; --surface-2:#15293C; --surface-3:#1A3148;
+    --line:#233A52; --line-strong:#33506E;
+    --navy:#08131F; --navy-2:#102840;
+    --rail-ink:#C2D3E3; --rail-ink-2:#8098AE;
+    --gold:#DDB35C; --gold-bright:#E8C67C; --gold-soft:#3B2F13; --gold-line:#6E5720;
+    --good:#63C193; --good-bg:#10291E; --good-line:#255C43;
+    --warn:#DCA83F; --warn-bg:#31260E; --warn-line:#6B5419;
+    --crit:#E98484; --crit-bg:#331616; --crit-line:#6E2E2E;
+    --info:#83B2E9; --info-bg:#112640; --info-line:#2A4B72;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#E5EBF2; --ink-2:#A6B5C4; --ink-3:#7A8B9C;
+  --ground:#07121D; --surface:#0F1F2E; --surface-2:#15293C; --surface-3:#1A3148;
+  --line:#233A52; --line-strong:#33506E;
+  --navy:#08131F; --navy-2:#102840;
+  --rail-ink:#C2D3E3; --rail-ink-2:#8098AE;
+  --gold:#DDB35C; --gold-bright:#E8C67C; --gold-soft:#3B2F13; --gold-line:#6E5720;
+  --good:#63C193; --good-bg:#10291E; --good-line:#255C43;
+  --warn:#DCA83F; --warn-bg:#31260E; --warn-line:#6B5419;
+  --crit:#E98484; --crit-bg:#331616; --crit-line:#6E2E2E;
+  --info:#83B2E9; --info-bg:#112640; --info-line:#2A4B72;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.25;text-wrap:balance;margin:0}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--info)}
+code,.mono{font-family:var(--mono);font-size:.88em;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;border-radius:2px}
+
+/* ---------- shell ---------- */
+.app{display:flex;min-height:100%}
+.rail{width:266px;flex:none;background:var(--navy);color:var(--rail-ink);position:fixed;inset:0 auto 0 0;z-index:40;display:flex;flex-direction:column;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px));border-right:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;gap:11px;align-items:center;padding:0 18px 18px;border-bottom:1px solid rgba(255,255,255,.09)}
+.crest{width:38px;height:44px;flex:none;position:relative;display:grid;place-items:center;background:linear-gradient(175deg,var(--navy-2),#0a1a29);border:1px solid var(--gold-line);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%)}
+.crest span{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--gold-bright);letter-spacing:.02em;margin-bottom:5px}
+.brand-t{min-width:0}
+.brand-t b{display:block;font-family:var(--serif);font-size:14px;color:#fff;letter-spacing:.01em;line-height:1.3}
+.brand-t small{display:block;font-size:10.5px;color:var(--rail-ink-2);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.navgroup{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--rail-ink-2);padding:16px 18px 5px;margin:0}
+.rail nav{padding:6px 10px 0}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--rail-ink);padding:9px 10px;border-radius:var(--r);cursor:pointer;font-size:13.5px;border-left:2px solid transparent;transition:background .15s}
+.navbtn svg{flex:none;opacity:.75}
+.navbtn:hover{background:rgba(255,255,255,.07)}
+.navbtn[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff;border-left-color:var(--gold-bright);font-weight:600}
+.navbtn[aria-current="page"] svg{opacity:1;color:var(--gold-bright)}
+.railfoot{margin-top:auto;padding:18px 18px 0;font-size:11px;color:var(--rail-ink-2);line-height:1.5;border-top:1px solid rgba(255,255,255,.09)}
+.scrim{display:none;position:fixed;inset:0;background:rgba(6,16,26,.55);z-index:35}
+.scrim.on{display:block}
+
+.main{margin-left:266px;width:calc(100% - 266px);min-width:0;display:flex;flex-direction:column;min-height:100%}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:11px 24px;box-shadow:0 1px 0 rgba(13,33,52,.02)}
+.burger{display:none;border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);width:36px;height:36px;cursor:pointer;align-items:center;justify-content:center}
+.topbar .tt{min-width:0;flex:1}
+.eyebrow{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.topbar h1{font-size:19px;margin-top:1px}
+.topmeta{display:flex;align-items:center;gap:8px;flex:none}
+.iconbtn{border:1px solid var(--line);background:var(--surface-2);border-radius:var(--r);width:34px;height:34px;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
+.iconbtn:hover{border-color:var(--line-strong);color:var(--ink)}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:26px 24px 52px}
+.page{display:block}
+.page[hidden]{display:none!important}
+.sitefoot{border-top:1px solid var(--line);padding:18px 24px calc(18px + env(safe-area-inset-bottom,0px));color:var(--ink-3);font-size:12px;text-align:center;background:var(--surface)}
+
+/* ---------- typography blocks ---------- */
+.masthead{border-top:3px solid var(--navy-2);background:var(--surface);border:1px solid var(--line);border-top-width:3px;border-top-color:var(--gold-bright);padding:24px 26px;margin-bottom:22px}
+.masthead h2{font-size:26px;margin-bottom:9px;max-width:34ch}
+.masthead .lead{color:var(--ink-2);max-width:66ch;font-size:15.5px}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-strong);padding-bottom:7px;margin-bottom:16px}
+.sec-h h3{font-size:18px}
+.sec-h .note{font-size:12.5px;color:var(--ink-3)}
+h4.sub{font-size:14px;font-family:var(--sans);font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+
+/* ---------- surfaces ---------- */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.panel.flush{padding:0;overflow:hidden}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* ---------- tiles / meters ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);overflow:hidden}
+.tile{padding:16px 18px;border-right:1px solid var(--line)}
+.tile:last-child{border-right:0}
+.tile b{display:block;font-family:var(--serif);font-size:27px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tile span{display:block;font-size:12px;color:var(--ink-3);margin-top:4px;line-height:1.4}
+.meter{height:6px;background:var(--surface-3);border-radius:99px;overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;background:var(--gold-bright);border-radius:99px;transition:width .5s ease}
+.readiness{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.readiness .big{font-family:var(--serif);font-size:52px;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.readiness .big small{font-size:20px;color:var(--ink-3)}
+.mlist{flex:1;min-width:250px;display:flex;flex-direction:column;gap:11px}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px}
+.mrow span{color:var(--ink-2)}
+.mrow b{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.mrow .meter{grid-column:1/-1;margin-top:2px}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+.chip.gold{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
+.chip.info{background:var(--info-bg);color:var(--info);border-color:var(--info-line)}
+.chip.good{background:var(--good-bg);color:var(--good);border-color:var(--good-line)}
+.chip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-line)}
+.chip.crit{background:var(--crit-bg);color:var(--crit);border-color:var(--crit-line)}
+.chip.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+.chip.off{opacity:.45}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface-2);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line-strong)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--surface-2)}
+td .mono{color:var(--ink-2)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- callouts ---------- */
+.call{border:1px solid var(--line);border-left:3px solid var(--gold-bright);background:var(--surface-2);padding:12px 15px;border-radius:0 var(--r) var(--r) 0;font-size:13.5px;color:var(--ink-2)}
+.call b{color:var(--ink)}
+.call.good{border-left-color:var(--good);background:var(--good-bg);border-color:var(--good-line);color:var(--ink-2)}
+.call.crit{border-left-color:var(--crit);background:var(--crit-bg);border-color:var(--crit-line)}
+.call.info{border-left-color:var(--info);background:var(--info-bg);border-color:var(--info-line)}
+
+/* ---------- steps (real sequences only) ---------- */
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+ol.steps li:last-child{border-bottom:0}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:11px;color:var(--gold);padding-top:3px;font-weight:500}
+ol.steps li b{color:var(--ink)}
+
+ul.bul{margin:0;padding-left:17px;color:var(--ink-2);font-size:13.5px}
+ul.bul li{margin:4px 0}
+ul.bul li b,ul.bul li strong{color:var(--ink)}
+
+/* ---------- forms ---------- */
+label.f{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px;letter-spacing:.02em}
+input[type=text],select,textarea{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);padding:9px 11px;font-size:14px}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--gold-bright)}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+.field{margin-bottom:12px}
+.btn{border:1px solid transparent;border-radius:var(--r);padding:9px 16px;cursor:pointer;font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:7px}
+.btn-p{background:var(--navy-2);color:#fff}
+.btn-p:hover{background:var(--navy)}
+:root[data-theme="dark"] .btn-p,:root:not([data-theme="light"]) .btn-p{}
+.btn-s{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.btn-s:hover{background:var(--surface-3)}
+.btn-g{background:var(--gold-soft);color:var(--gold);border-color:var(--gold-line)}
+.btn-g:hover{filter:brightness(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{padding:5px 10px;font-size:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.tabs button{white-space:nowrap;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);padding:6px 13px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--navy-2);color:#fff;border-color:var(--navy-2)}
+.check{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:13.5px;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{margin-top:4px;flex:none;accent-color:var(--gold-bright);width:15px;height:15px}
+.check input:checked+span{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+
+/* ---------- unit cards ---------- */
+.unit{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--navy-2);border-radius:0 var(--r) var(--r) 0;padding:16px 18px;margin-bottom:12px}
+.unit .uh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.unit h4{font-size:16px;margin-bottom:10px}
+.kuk{border-top:1px solid var(--line);padding:8px 0 8px 0;font-size:13.5px;color:var(--ink-2);display:grid;grid-template-columns:auto 1fr;gap:10px}
+.kuk em{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gold);padding-top:3px}
+
+/* ---------- roleplay ---------- */
+.turn{border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden;background:var(--surface)}
+.turn .q{background:var(--navy-2);color:#fff;padding:13px 16px}
+.turn .q .who{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-bright);font-weight:700;display:block;margin-bottom:4px}
+.turn .q p{font-size:15px;font-family:var(--serif);font-weight:600;line-height:1.4}
+.turn .why{padding:9px 16px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-3)}
+.turn .a{padding:14px 16px}
+.turn .a .said{font-size:13.5px;color:var(--ink-2);white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px}
+.modelbox{border:1px solid var(--good-line);background:var(--good-bg);border-radius:var(--r);padding:0;overflow:hidden}
+.modelbox .mh{padding:11px 15px;border-bottom:1px solid var(--good-line);font-weight:700;font-size:13px;color:var(--good);display:flex;align-items:center;gap:7px}
+.mstep{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 15px;border-bottom:1px solid var(--good-line);font-size:13.5px;color:var(--ink-2)}
+.mstep:last-child{border-bottom:0}
+.mstep b{font-size:10.5px;letter-spacing:.1em;color:var(--good);padding-top:3px}
+
+/* ---------- misc ---------- */
+.empty{padding:22px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+.kv dt{font-weight:600;color:var(--ink-2)}
+.kv dd{margin:0;color:var(--ink-2)}
+.srch{position:relative}
+.srch input{padding-left:34px}
+.srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
+.gloss{column-count:2;column-gap:26px}
+.gloss .gi{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
+.gloss .gi b{display:block;font-size:13.5px;color:var(--ink)}
+.gloss .gi span{font-size:12.5px;color:var(--ink-2)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap}
+
+@media (max-width:1000px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile:nth-child(2){border-right:0}
+  .tile:nth-child(1),.tile:nth-child(2){border-bottom:1px solid var(--line)}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  .rail{transform:translateX(-100%);transition:transform .22s ease;box-shadow:none;width:min(86vw,300px);-webkit-overflow-scrolling:touch}
+  .rail.open{transform:translateX(0);box-shadow:var(--shadow)}
+  .main{margin-left:0;width:100%}
+  .burger{display:inline-flex}
+  .wrap{padding:20px 16px 44px}
+  .topbar{padding:10px 16px}
+  .masthead{padding:20px 18px}
+  .masthead h2{font-size:22px}
+  .gloss{column-count:1}
+  /* target sentuh minimal 44px */
+  .navbtn{padding:13px 12px;font-size:15px}
+  .btn{padding:12px 16px;font-size:14.5px}
+  .btn-sm{padding:9px 13px;font-size:13px}
+  .iconbtn,.burger{width:42px;height:42px}
+  .tabs button{padding:10px 15px;font-size:13.5px}
+  .check{padding:11px 0;font-size:14px}
+  .check input{width:20px;height:20px;margin-top:2px}
+  /* 16px mencegah iOS memperbesar layar saat kolom disentuh */
+  input[type=text],select,textarea{font-size:16px;padding:12px 12px}
+  label.f{font-size:13px}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .tile{border-right:0;border-bottom:1px solid var(--line)}
+  .tile:last-child{border-bottom:0}
+  .mstep{grid-template-columns:1fr;gap:2px}
+  .readiness{gap:16px}
+  .readiness .big{font-size:40px}
+  .topbar h1{font-size:15.5px}
+  .topbar .eyebrow{font-size:9.5px}
+  .wrap{padding:16px 14px 40px}
+  .panel{padding:16px}
+  .masthead{padding:18px 16px}
+  .masthead h2{font-size:20px}
+  .sec-h h3{font-size:16.5px}
+  .kuk{grid-template-columns:1fr;gap:2px}
+  .kuk em{padding-top:0}
+  .unit{padding:14px 15px}
+  .turn .q p{font-size:14.5px}
+  .row .btn{flex:1 1 100%;justify-content:center}
+  .sec-h .row .btn{flex:1 1 auto}
+
+  /* Tabel berubah menjadi kartu bertumpuk — tidak ada geser menyamping */
+  .tbl{border:0;background:transparent;overflow:visible}
+  .tbl table{display:block;width:100%;font-size:14px}
+  .tbl thead{display:none}
+  .tbl tbody{display:block}
+  .tbl tbody tr{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;margin-bottom:10px}
+  .tbl tbody tr:hover{background:var(--surface)}
+  .tbl tbody td,.tbl tbody th{display:block;width:100%;border:0;padding:6px 0;text-align:left;background:transparent}
+  .tbl tbody td+td,.tbl tbody th+th{border-top:1px dotted var(--line)}
+  .tbl tbody td[data-label]::before,.tbl tbody th[data-label]::before{
+    content:attr(data-label);display:block;font-size:9.5px;letter-spacing:.11em;
+    text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:3px}
+  .tbl tbody td.num{text-align:left}
+  .tbl tbody tr:last-child{margin-bottom:0}
+}
+@media (hover:none){
+  *{-webkit-tap-highlight-color:rgba(195,154,50,.18)}
+  tbody tr:hover{background:inherit}
+}
+body.navopen{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .rail,.topbar,.scrim,.sitefoot,.tabs,.btn{display:none!important}
+  .main{margin:0;width:100%}
+  .page[hidden]{display:block!important}
+  .wrap{max-width:none;padding:0}
+  .panel,.tbl,.unit{break-inside:avoid}
+}
+</style>
+
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <div class="crest"><span>SP</span></div>
+      <div class="brand-t">
+        <b>Bekal Asesi</b>
+        <small>Sistem Pembayaran</small>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Navigasi utama"></nav>
+    <div class="railfoot">
+      Materi latihan mandiri. Nomor dan status ketentuan berubah &mdash; verifikasi ke <span class="mono">bi.go.id</span> / <span class="mono">ojk.go.id</span> sebelum dikutip di depan asesor.
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Buka navigasi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="tt">
+        <span class="eyebrow" id="pageEyebrow">Persiapan</span>
+        <h1 id="pageTitle">Beranda</h1>
+      </div>
+      <div class="topmeta">
+        <span class="chip gold" id="readyChip">Kesiapan 0%</span>
+        <button class="iconbtn" id="themeBtn" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+<!-- ============ BERANDA ============ -->
+<section id="p-beranda" class="page">
+  <div class="masthead">
+    <span class="eyebrow">Asesmen portofolio &amp; wawancara &middot; KKNI Jenjang 6</span>
+    <h2>Yang dinilai asesor bukan hafalan Anda, tetapi bukti bahwa pekerjaan itu Anda lakukan.</h2>
+    <p class="lead">Ruang latihan ini menyiapkan tiga hal sekaligus: <b>penguasaan teknis</b> per unit kompetensi, <b>bukti portofolio</b> yang bisa dipertahankan, dan <b>refleks menjawab</b> saat asesor menggali lebih dalam. Alurnya tetap sama di setiap unit: <span class="mono">CLAIM &rarr; EVIDENCE &rarr; VALIDATION</span>.</p>
+    <div class="rule"></div>
+    <div class="pill-row" id="schemeChips"></div>
+  </div>
+
+  <div class="panel">
+    <div class="sec-h" style="margin-bottom:14px">
+      <h3>Kesiapan Anda saat ini</h3>
+      <span class="note">Dihitung dari aktivitas Anda di halaman ini &middot; tersimpan di peramban</span>
+    </div>
+    <div class="readiness">
+      <div>
+        <div class="big" id="readyBig">0<small>%</small></div>
+        <div style="font-size:12px;color:var(--ink-3);margin-top:4px" id="readyVerdict">Belum mulai</div>
+      </div>
+      <div class="mlist" id="readyList"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Tiga skema yang Anda ajukan</h3><span class="note">Satu unit dapat muncul di lebih dari satu skema</span></div>
+    <div class="grid g3" id="schemeCards"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Rencana tiga hari</h3><span class="note">Urutan ini berurutan &mdash; hari 2 sulit tanpa hari 1</span></div>
+    <div class="grid g3">
+      <div class="panel">
+        <span class="chip mono">HARI 1</span>
+        <h4 style="font-size:16px;margin:10px 0 6px">Kuasai standarnya</h4>
+        <p style="font-size:13.5px;color:var(--ink-2)">Baca <b>Peta Kompetensi</b> lalu <b>Materi Teknis</b> untuk setiap unit. Target: Anda bisa menyebut ruang lingkup, dasar ketentuan, dan tiga risiko utama tiap unit tanpa membaca.</p>
+      </div>
+      <div class="panel">
+        <span class="chip mono">HARI 2</span>
+        <h4 style="font-size:16px;margin:10px 0 6px">Petakan pengalaman</h4>
+        <p style="font-size:13.5px;color:var(--ink-2)">Isi <b>Bukti Portofolio</b>: satu kasus nyata untuk tiap unit, lengkap dengan peran pribadi dan dokumen pendukungnya. Uji tiap bukti dengan saringan V-A-C-S.</p>
+      </div>
+      <div class="panel">
+        <span class="chip mono">HARI 3</span>
+        <h4 style="font-size:16px;margin:10px 0 6px">Latih tekanan wawancara</h4>
+        <p style="font-size:13.5px;color:var(--ink-2)">Baca <b>Teknik Menjawab</b>, lalu jalani <b>Role Play</b> sampai tuntas untuk minimal lima unit. Tutup dengan <b>Checklist Kesiapan</b> malam sebelum asesmen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Cara kerja asesmen yang perlu Anda pahami</h3></div>
+    <div class="grid g2">
+      <div class="panel">
+        <h4 class="sub">Apa yang dikumpulkan asesor</h4>
+        <ul class="bul">
+          <li><b>Knowledge</b> &mdash; Anda paham dasar ketentuan dan mengapa prosesnya begitu.</li>
+          <li><b>Skill</b> &mdash; Anda bisa menjalankan prosesnya, bukan sekadar tahu.</li>
+          <li><b>Attitude</b> &mdash; Anda menempatkan kehati-hatian, kepatuhan, dan integritas di atas kecepatan.</li>
+          <li><b>Evidence</b> &mdash; ada jejak dokumen yang menunjukkan itu benar pekerjaan Anda.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 class="sub">Saringan bukti: V-A-C-S</h4>
+        <dl class="kv">
+          <dt>Valid</dt><dd>Bukti benar-benar menunjukkan KUK yang diklaim, bukan sekadar berkaitan.</dd>
+          <dt>Authentic</dt><dd>Bukti itu hasil kerja Anda &mdash; ada nama, tanda tangan, atau jejak persetujuan Anda.</dd>
+          <dt>Current</dt><dd>Masih dalam rentang waktu yang relevan dengan praktik dan ketentuan saat ini.</dd>
+          <dt>Sufficient</dt><dd>Cukup banyak dan cukup beragam untuk menutup seluruh elemen unit.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="call info" style="margin-top:14px"><b>Keputusan asesor hanya dua:</b> Kompeten, atau Belum Kompeten dengan rekomendasi tindak lanjut. &ldquo;Belum Kompeten&rdquo; hampir selalu bermakna satu hal &mdash; ada KUK yang tidak tertutup bukti, bukan bahwa Anda tidak bisa bekerja.</div>
+  </div>
+</section>
+
+<!-- ============ PETA KOMPETENSI ============ -->
+<section id="p-peta" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 1 &middot; Kuasai standarnya</span>
+    <h2>Peta unit, elemen, dan kriteria unjuk kerja</h2>
+    <p class="lead">Asesor bekerja dari daftar ini, bukan dari CV Anda. Setiap baris adalah hal yang harus Anda buktikan. Bacalah sebagai pertanyaan: <i>&ldquo;Kalau ini ditanya, kasus mana yang saya ceritakan?&rdquo;</i></p>
+  </div>
+  <div class="tabs" id="unitTabs"></div>
+  <div id="unitList"></div>
+</section>
+
+<!-- ============ MATERI TEKNIS ============ -->
+<section id="p-materi" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 2 &middot; Pendalaman teknis</span>
+    <h2>Brief teknis per unit kompetensi</h2>
+    <p class="lead">Tiap unit dibedah dengan urutan yang sama seperti cara asesor menggali: ruang lingkup &rarr; alur proses &rarr; dasar ketentuan &rarr; risiko dan kontrolnya &rarr; bukti tipikal &rarr; istilah yang wajib keluar dari mulut Anda.</p>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
+    <label class="f" for="materiSel">Pilih unit kompetensi</label>
+    <select id="materiSel"></select>
+  </div>
+  <div id="materiBody"></div>
+</section>
+
+<!-- ============ REGULASI & ISTILAH ============ -->
+<section id="p-regulasi" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 2 &middot; Pendalaman teknis</span>
+    <h2>Dasar ketentuan dan kamus istilah</h2>
+    <p class="lead">Anda tidak perlu hafal nomor pasal. Anda perlu tahu <b>ketentuan mana yang mengatur pekerjaan Anda</b> dan <b>apa konsekuensinya bila dilanggar</b>. Sebut nomor hanya jika Anda yakin.</p>
+  </div>
+  <div class="call crit" style="margin-bottom:18px"><b>Aturan emas menyebut regulasi:</b> lebih aman berkata &ldquo;ketentuan Bank Indonesia tentang bilyet giro&rdquo; daripada menyebut nomor yang salah. Nomor yang keliru langsung menurunkan kredibilitas seluruh jawaban Anda.</div>
+
+  <div class="sec" style="margin-top:0">
+    <div class="sec-h"><h3>Peta ketentuan</h3><span class="note">Periksa versi terkini sebelum asesmen</span></div>
+    <div class="tbl"><table>
+      <thead><tr><th style="min-width:210px">Ketentuan</th><th style="min-width:200px">Tentang</th><th>Relevan untuk</th><th style="min-width:260px">Yang sering digali asesor</th></tr></thead>
+      <tbody id="regBody"></tbody>
+    </table></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Kamus istilah</h3><span class="note" id="glossCount"></span></div>
+    <div class="srch" style="margin-bottom:14px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="glossSearch" placeholder="Cari istilah, misalnya: khazanah, discrepancy, nostro, DHN">
+    </div>
+    <div class="panel"><div class="gloss" id="glossList"></div></div>
+  </div>
+</section>
+
+<!-- ============ BUKTI PORTOFOLIO ============ -->
+<section id="p-bukti" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 3 &middot; Petakan pengalaman</span>
+    <h2>Matriks bukti portofolio</h2>
+    <p class="lead">Satu unit tanpa bukti adalah satu unit yang belum Anda kuasai di mata asesor. Daftarkan hanya bukti yang benar-benar ada dan bisa Anda tunjukkan atau jelaskan lokasinya.</p>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="panel">
+      <h4 class="sub">Tambah bukti</h4>
+      <div class="field"><label class="f" for="evName">Nama bukti</label><input type="text" id="evName" placeholder="Memo Penetapan Pagu Kas Cabang 2025"></div>
+      <div class="field"><label class="f" for="evUnit">Unit kompetensi</label><select id="evUnit"></select></div>
+      <div class="field"><label class="f" for="evKuk">Elemen / KUK yang ditutup</label><input type="text" id="evKuk" placeholder="Elemen 1 &mdash; menetapkan strategi pengelolaan kas"></div>
+      <div class="grid g2" style="gap:12px">
+        <div class="field"><label class="f" for="evRole">Peran pribadi Anda</label><input type="text" id="evRole" placeholder="Penyusun konsep &amp; pengusul"></div>
+        <div class="field"><label class="f" for="evPeriod">Periode</label><input type="text" id="evPeriod" placeholder="Mar&ndash;Jun 2025"></div>
+      </div>
+      <div class="field">
+        <label class="f">Saringan V-A-C-S &mdash; centang yang bisa Anda pertahankan</label>
+        <div class="row" style="gap:14px;font-size:13px;color:var(--ink-2)">
+          <label class="row" style="gap:6px;margin:0"><input type="checkbox" id="evV" style="accent-color:var(--gold-bright)"> Valid</label>
+          <label class="row" style="gap:6px;margin:0"><input type="checkbox" id="evA" style="accent-color:var(--gold-bright)"> Authentic</label>
+          <label class="row" style="gap:6px;margin:0"><input type="checkbox" id="evC" style="accent-color:var(--gold-bright)"> Current</label>
+          <label class="row" style="gap:6px;margin:0"><input type="checkbox" id="evS" style="accent-color:var(--gold-bright)"> Sufficient</label>
+        </div>
+      </div>
+      <div class="field"><label class="f" for="evNote">Cara Anda menjelaskannya ke asesor</label><textarea id="evNote" placeholder="Dokumen ini saya susun berdasarkan data realisasi kas 12 bulan; konsep dan analisisnya saya buat, lalu ditetapkan oleh Pemimpin Divisi pada Juni 2025."></textarea></div>
+      <div class="row">
+        <button class="btn btn-p" id="evAdd">Tambahkan bukti</button>
+        <button class="btn btn-s" id="evClear">Kosongkan formulir</button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="panel">
+        <h4 class="sub">Cakupan bukti per skema</h4>
+        <div class="mlist" id="evCoverage"></div>
+      </div>
+      <div class="call"><b>Tiga kalimat yang wajib siap untuk setiap bukti:</b> apa isi dokumennya, apa persis peran Anda di dalamnya, dan bagaimana dokumen itu bisa diverifikasi kebenarannya.</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h">
+      <h3>Daftar bukti Anda</h3>
+      <div class="row"><button class="btn btn-s btn-sm" id="evCopy">Salin sebagai teks</button><button class="btn btn-s btn-sm" id="evReset">Hapus semua</button></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th style="min-width:180px">Bukti</th><th style="min-width:130px">Unit</th><th style="min-width:130px">Elemen / KUK</th><th style="min-width:120px">Peran</th><th>V-A-C-S</th><th></th></tr></thead>
+      <tbody id="evTable"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ TEKNIK MENJAWAB ============ -->
+<section id="p-teknik" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 4 &middot; Refleks menjawab</span>
+    <h2>Jangan hafalkan jawaban &mdash; hafalkan polanya</h2>
+    <p class="lead">Satu pola dipakai untuk semua unit: <b>KASUS &rarr; PERAN &rarr; TINDAKAN &rarr; DASAR &rarr; RISIKO &rarr; KONTROL &rarr; HASIL &rarr; BUKTI</b>. Asesor boleh bertanya apa saja; Anda selalu pulang ke delapan langkah ini.</p>
+  </div>
+
+  <div class="sec" style="margin-top:0">
+    <div class="sec-h"><h3>Delapan langkah, dengan kalimat pembukanya</h3><span class="note">Latih sampai urutannya otomatis</span></div>
+    <div class="tbl"><table>
+      <thead><tr><th style="width:120px">Langkah</th><th style="min-width:190px">Yang dinilai asesor</th><th style="min-width:270px">Kalimat pembuka yang aman</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. Kasus</b></td><td>Pengalaman nyata, bukan teori</td><td>&ldquo;Pada periode&hellip; di unit&hellip; kami menghadapi kondisi&hellip;&rdquo;</td></tr>
+        <tr><td><b>2. Peran</b></td><td>Kontribusi pribadi &amp; kewenangan</td><td>&ldquo;Saat itu peran saya adalah&hellip; dengan kewenangan&hellip;&rdquo;</td></tr>
+        <tr><td><b>3. Tindakan</b></td><td>Urutan kerja yang konkret</td><td>&ldquo;Yang saya lakukan pertama&hellip; kemudian&hellip; setelah itu&hellip;&rdquo;</td></tr>
+        <tr><td><b>4. Dasar</b></td><td>Kepatuhan pada ketentuan</td><td>&ldquo;Dasar yang saya pakai adalah SOP&hellip; yang mengacu pada ketentuan&hellip;&rdquo;</td></tr>
+        <tr><td><b>5. Risiko</b></td><td>Kesadaran risiko</td><td>&ldquo;Risiko utama yang saya antisipasi adalah&hellip; karena dampaknya&hellip;&rdquo;</td></tr>
+        <tr><td><b>6. Kontrol</b></td><td>Pengendalian yang dipasang</td><td>&ldquo;Untuk mengendalikannya saya menerapkan&hellip; dan memastikan&hellip;&rdquo;</td></tr>
+        <tr><td><b>7. Hasil</b></td><td>Dampak terukur</td><td>&ldquo;Hasilnya&hellip; dari&hellip; menjadi&hellip; dalam&hellip;&rdquo;</td></tr>
+        <tr><td><b>8. Bukti</b></td><td>Jejak dokumen</td><td>&ldquo;Buktinya ada pada&hellip; yang dapat saya tunjukkan.&rdquo;</td></tr>
+      </tbody>
+    </table></div>
+    <div class="call good" style="margin-top:14px"><b>Angka adalah teman Anda.</b> &ldquo;Selisih kas turun&rdquo; lemah. &ldquo;Selisih kas turun dari rata-rata 4 kejadian per bulan menjadi 1, dalam enam bulan&rdquo; membuat asesor berhenti menggali.</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Baca bentuk pertanyaannya</h3></div>
+    <div class="grid g4">
+      <div class="panel"><span class="chip info">APA</span><h4 style="font-size:15px;margin:9px 0 6px">Masuk ke kasus</h4><p style="font-size:13px;color:var(--ink-2)">Sebut pekerjaan dan konteksnya lebih dulu. Jangan membuka dengan definisi.</p></div>
+      <div class="panel"><span class="chip info">BAGAIMANA</span><h4 style="font-size:15px;margin:9px 0 6px">Masuk ke tindakan</h4><p style="font-size:13px;color:var(--ink-2)">Urutkan: pertama &rarr; kemudian &rarr; setelah itu &rarr; terakhir. Maksimal empat langkah.</p></div>
+      <div class="panel"><span class="chip info">MENGAPA</span><h4 style="font-size:15px;margin:9px 0 6px">Masuk ke dasar &amp; risiko</h4><p style="font-size:13px;color:var(--ink-2)">Hubungkan ke ketentuan dan ke risiko yang dicegah, bukan ke kebiasaan.</p></div>
+      <div class="panel"><span class="chip info">MANA BUKTINYA</span><h4 style="font-size:15px;margin:9px 0 6px">Masuk ke dokumen</h4><p style="font-size:13px;color:var(--ink-2)">Sebut nama dokumen, periodenya, dan posisi Anda di dalamnya.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Pola probing asesor</h3><span class="note">Probing bukan tanda jawaban Anda salah &mdash; itu prosedur pengumpulan bukti</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="tbl"><table>
+        <thead><tr><th style="min-width:230px">Ketika asesor berkata&hellip;</th><th>Anda masuk ke&hellip;</th></tr></thead>
+        <tbody>
+          <tr><td>&ldquo;Coba ceritakan&hellip;&rdquo;</td><td><b>Kasus + Peran</b></td></tr>
+          <tr><td>&ldquo;Bagaimana persisnya Anda melakukan itu?&rdquo;</td><td><b>Tindakan</b></td></tr>
+          <tr><td>&ldquo;Apa dasarnya?&rdquo; / &ldquo;Mengacu ke mana?&rdquo;</td><td><b>Dasar ketentuan</b></td></tr>
+          <tr><td>&ldquo;Apa risikonya kalau tidak begitu?&rdquo;</td><td><b>Risiko + dampak</b></td></tr>
+          <tr><td>&ldquo;Bagaimana Anda memastikannya?&rdquo;</td><td><b>Kontrol</b></td></tr>
+          <tr><td>&ldquo;Apa hasilnya?&rdquo;</td><td><b>Hasil terukur</b></td></tr>
+          <tr><td>&ldquo;Apa buktinya?&rdquo;</td><td><b>Dokumen</b></td></tr>
+          <tr><td>&ldquo;Itu Anda atau tim?&rdquo;</td><td><b>Peran pribadi &mdash; pakai &ldquo;saya&rdquo;</b></td></tr>
+          <tr><td>&ldquo;Bagaimana jika kondisinya berbeda?&rdquo;</td><td><b>Penalaran: dasar &rarr; risiko &rarr; keputusan</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="stack">
+        <div class="panel">
+          <h4 class="sub">Lima kesalahan yang paling sering menjatuhkan</h4>
+          <ol class="steps">
+            <li><div><b>Menjawab teori.</b> Ditanya pengalaman, dijawab definisi. Asesor mencatat: belum terbukti.</div></li>
+            <li><div><b>Selalu berkata &ldquo;kami&rdquo;.</b> Kontribusi pribadi Anda hilang di balik tim.</div></li>
+            <li><div><b>Tidak bisa menjawab &ldquo;mengapa&rdquo;.</b> Tandanya Anda menjalankan proses tanpa memahami dasarnya.</div></li>
+            <li><div><b>Menyebut bukti yang tidak ada.</b> Satu bukti yang tidak bisa ditunjukkan merusak kepercayaan pada semua bukti lain.</div></li>
+            <li><div><b>Jawaban melebar.</b> Kembalikan ke KUK yang ditanya, lalu berhenti.</div></li>
+          </ol>
+        </div>
+        <div class="call crit"><b>Kalau Anda memang belum pernah melakukannya:</b> katakan apa adanya, lalu jembatani ke yang paling dekat. &ldquo;Untuk bagian itu saya tidak memegang kewenangannya, tetapi saya menangani tahap sebelumnya, yaitu&hellip; dan saya memahami prosesnya karena&hellip;&rdquo; Kejujuran yang disertai penguasaan proses jauh lebih aman daripada mengarang kasus.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Tiga puluh detik pertama</h3></div>
+    <div class="panel" style="border-left:3px solid var(--gold-bright)">
+      <p style="font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--ink)">&ldquo;Baik, saya jelaskan berdasarkan pengalaman yang saya tangani langsung. Pada periode <i>&hellip;</i> di <i>&hellip;</i>, kondisinya <i>&hellip;</i>. Peran saya saat itu <i>&hellip;</i>, dan yang saya lakukan pertama adalah <i>&hellip;</i>&rdquo;</p>
+      <div class="rule"></div>
+      <p style="font-size:13.5px;color:var(--ink-2)">Setelah itu biarkan asesor menggali. Jangan tumpahkan delapan langkah sekaligus di kalimat pertama &mdash; simpan dasar, risiko, kontrol, hasil, dan bukti sebagai jawaban atas probing berikutnya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLE PLAY ============ -->
+<section id="p-roleplay" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 5 &middot; Simulasi</span>
+    <h2>Role play: asesor menggali, Anda membuktikan</h2>
+    <p class="lead">Satu pertanyaan pembuka, lalu lima probing berantai seperti di ruang asesmen sungguhan. Jawablah dengan suara Anda sendiri. Di akhir sesi Anda mendapat rubrik delapan dimensi dan pembanding berupa jawaban model.</p>
+  </div>
+  <div class="panel" style="margin-bottom:18px">
+    <div class="grid g2" style="gap:14px;align-items:end">
+      <div><label class="f" for="rpSel">Pilih unit yang ingin dilatih</label><select id="rpSel"></select></div>
+      <div class="row"><button class="btn btn-p" id="rpStart">Mulai sesi</button><button class="btn btn-s" id="rpReset">Ulangi</button></div>
+    </div>
+  </div>
+  <div id="rpStage"></div>
+</section>
+
+<!-- ============ KESIAPAN ============ -->
+<section id="p-kesiapan" class="page" hidden>
+  <div class="masthead">
+    <span class="eyebrow">Langkah 6 &middot; Malam sebelum asesmen</span>
+    <h2>Checklist kesiapan akhir</h2>
+    <p class="lead">Kalau ada satu baris yang belum bisa Anda centang dengan jujur, itulah yang paling mungkin digali asesor besok.</p>
+  </div>
+  <div id="checkGroups"></div>
+
+  <div class="sec">
+    <div class="sec-h"><h3>Yang dibawa dan disiapkan</h3></div>
+    <div class="grid g2">
+      <div class="panel">
+        <h4 class="sub">Berkas</h4>
+        <ul class="bul">
+          <li>Formulir permohonan dan asesmen mandiri yang sudah Anda isi sendiri &mdash; bawa salinannya dan baca ulang sebelum masuk.</li>
+          <li>Seluruh bukti portofolio, tersusun mengikuti urutan unit, bukan urutan tanggal.</li>
+          <li>Identitas, bukti pengalaman kerja, dan sertifikat pelatihan yang relevan.</li>
+          <li>Satu lembar ringkasan pribadi: unit &rarr; kasus &rarr; bukti. Tidak untuk dibaca saat wawancara, untuk ditenangkan sebelum masuk.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 class="sub">Sikap di ruang asesmen</h4>
+        <ul class="bul">
+          <li>Dengarkan pertanyaan sampai selesai. Jawab yang ditanya, bukan yang Anda siapkan.</li>
+          <li>Boleh meminta waktu berpikir atau meminta pertanyaan diulang &mdash; itu tidak mengurangi nilai.</li>
+          <li>Kalau tidak tahu, katakan tidak tahu, lalu jelaskan bagaimana Anda biasanya mencari tahu.</li>
+          <li>Jangan berdebat dengan asesor. Jika berbeda pemahaman, jelaskan dasar Anda dengan tenang.</li>
+          <li>Jaga kerahasiaan: bicarakan proses dan peran Anda, bukan data nasabah.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </div>
+    <footer class="sitefoot">
+      Bekal Asesi Sistem Pembayaran &middot; materi latihan mandiri, bukan terbitan resmi lembaga sertifikasi mana pun.
+    </footer>
+  </div>
+</div>
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const SCHEMES=[
+ {k:'PUT',name:'Pengelolaan Uang Tunai',short:'Pengelolaan Uang Tunai',code:'SKSP/07/PUTB-06/LSP-SPI/2025',
+  focus:'Kebijakan pengelolaan kas, pelaporan kas ke Bank Indonesia, dan supervisi seluruh siklus kas.'},
+ {k:'PTD',name:'Pemrosesan Transaksi Dana',short:'Pemrosesan Transaksi Dana',code:'SKSP/05/PTDB-06/LSP-SPI/2025',
+  focus:'Kebijakan dan pengelolaan risiko transfer kredit/debit, cek dan bilyet giro, kas, serta sistem pembayaran ritel industri.'},
+ {k:'STF',name:'Subbidang Setelmen Pembayaran Transaksi Trade Finance',short:'Setelmen Trade Finance',code:'SKSP/11/TF-06/LSP-SPI/2025',
+  focus:'Setelmen pembayaran instrumen trade finance, supervisi pemrosesan transaksi transfer, dan operasional pembayaran transaksi tresuri.'}
+];
+
+const UNITS=[
+{id:'put1',g:'PUT',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',shared:'Unit yang sama juga diujikan pada skema PTD.',
+ el:[
+  {n:'Elemen 1',t:'Menetapkan strategi pengelolaan kas — merumuskan, menetapkan, dan mengevaluasi strategi.'},
+  {n:'Elemen 2',t:'Melakukan pengendalian risiko pengelolaan kas — identifikasi risiko, penetapan strategi kontrol, evaluasi efektivitas kontrol.'}],
+ scope:'Menetapkan arah pengelolaan kas bank: berapa kas yang harus tersedia, di mana, kapan, dan dengan pengendalian apa. Mencakup penetapan pagu kas outlet dan khazanah, proyeksi arus kas, pola distribusi, kerja sama dengan penyedia jasa pengolahan uang, hingga evaluasi berkala atas kebijakan yang sudah berjalan.',
+ process:[
+  ['Kumpulkan dan bersihkan data','Realisasi kas 12–24 bulan per outlet, pola musiman (Ramadan–Idulfitri, Natal–Tahun Baru, tanggal gajian, hari besar daerah), dan rencana bisnis.'],
+  ['Susun proyeksi kebutuhan kas','Proyeksi harian, mingguan, dan bulanan; pisahkan kebutuhan layanan kas, ATM/CRM, dan setoran ke Bank Indonesia.'],
+  ['Tetapkan pagu dan limit','Pagu kas per outlet, limit khazanah, limit kas teller, serta batas pertanggungan asuransi cash in safe dan cash in transit.'],
+  ['Tetapkan pola distribusi','Kas titipan, cash pooling antar-outlet, jadwal pick up/delivery, dan pemilihan penyedia jasa pengolahan uang rupiah yang berizin.'],
+  ['Pasang pengendalian','Dual control khazanah, cash opname berkala dan mendadak, rekonsiliasi harian, sortasi uang layak edar dan tidak layak edar.'],
+  ['Monitor realisasi terhadap pagu','Dashboard idle cash, frekuensi kekurangan kas, kejadian selisih, temuan uang palsu.'],
+  ['Evaluasi dan kinikan kebijakan','Analisis varians proyeksi terhadap realisasi, usulan perubahan pagu, penetapan ulang oleh pejabat berwenang.']],
+ regs:['UU No. 7 Tahun 2011 tentang Mata Uang','PBI No. 3 Tahun 2026 tentang Uang Rupiah Kertas dan Logam (mencabut PBI No. 21/10/PBI/2019)','POJK penerapan manajemen risiko bagi bank umum','Kebijakan dan SOP internal: pengelolaan kas, khazanah, dan layanan kas'],
+ rc:[
+  ['Kelebihan kas (idle cash)','Pagu kas per outlet, cash pooling, penyetoran rutin ke Bank Indonesia, monitoring rasio idle cash.'],
+  ['Kekurangan kas saat lonjakan permintaan','Proyeksi musiman, kas titipan, buffer khazanah, jadwal penarikan tambahan.'],
+  ['Uang palsu masuk ke kas bank','Mesin sortasi dengan deteksi keaslian, pelatihan 3D (dilihat–diraba–diterawang), prosedur penahanan dan pelaporan.'],
+  ['Selisih kas dan fraud petugas','Dual custody, rotasi petugas, cuti wajib, cash opname mendadak, CCTV dan log akses khazanah.'],
+  ['Risiko pengangkutan uang','Vendor berizin, pengawalan, asuransi cash in transit, rute dan jadwal yang tidak berpola.'],
+  ['Uang tidak layak edar tetap beredar','Kebijakan uang layak edar, uji petik kualitas sortasi, penyetoran uang tidak layak edar ke Bank Indonesia.']],
+ evid:['Memo atau surat keputusan penetapan kebijakan/pagu kas','Kertas kerja proyeksi kebutuhan kas','Notulen rapat komite yang membahas usulan Anda','Laporan monitoring realisasi terhadap pagu','Berita acara cash opname','Dokumen evaluasi dan pengkinian kebijakan'],
+ terms:['Pagu kas','Khazanah','Kas titipan','ULE / UTLE','Clean money policy','PJPUR','Cash opname','Dual custody','Cash in transit'],
+ ask:['Ceritakan saat Anda merumuskan atau mengubah kebijakan pengelolaan kas.','Data apa yang Anda pakai dan bagaimana Anda mengolahnya?','Bagaimana Anda menentukan besaran pagu kas sebuah outlet?','Risiko apa yang Anda identifikasi dan kontrol apa yang Anda pasang?','Bagaimana Anda tahu kebijakan itu efektif?']},
+
+{id:'put2',g:'PUT',code:'K.66SPP03.006.2',title:'Menyampaikan Laporan Penyetoran dan/atau Penarikan Uang di Bank Indonesia',
+ el:[
+  {n:'Elemen 1',t:'Menyusun rekapitulasi data kebutuhan kas.'},
+  {n:'Elemen 2',t:'Menyampaikan laporan posisi likuiditas kas harian.'},
+  {n:'Elemen 3',t:'Menyampaikan laporan proyeksi kebutuhan kas bulanan.'}],
+ scope:'Memastikan data kas bank terlaporkan ke Bank Indonesia secara akurat dan tepat waktu, sebagai dasar Bank Indonesia mengatur layanan kas dan ketersediaan uang. Mencakup rekapitulasi kebutuhan kas seluruh jaringan, laporan posisi likuiditas kas harian, dan proyeksi kebutuhan kas bulanan.',
+ process:[
+  ['Kompilasi data outlet','Tarik posisi kas seluruh outlet dan khazanah pada cut-off yang sama.'],
+  ['Rekonsiliasi dengan pembukuan','Cocokkan posisi fisik, sistem kas, dan buku besar; selesaikan selisih sebelum laporan dikunci.'],
+  ['Susun proyeksi','Proyeksi setoran dan penarikan ke Bank Indonesia berdasarkan pola historis, rencana bisnis, dan kalender hari besar.'],
+  ['Validasi berjenjang','Penyusun mengisi, pemeriksa menguji kewajaran, pejabat berwenang menyetujui.'],
+  ['Sampaikan sesuai kanal dan batas waktu','Kirim melalui sarana pelaporan yang ditetapkan Bank Indonesia sebelum tenggat.'],
+  ['Arsip dan tindak lanjut','Simpan bukti pengiriman dan tanda terima; tindak lanjuti konfirmasi atau koreksi dari Bank Indonesia.'],
+  ['Evaluasi akurasi','Analisis varians proyeksi terhadap realisasi dan perbaiki asumsi untuk periode berikutnya.']],
+ regs:['PBI No. 3 Tahun 2026 tentang Uang Rupiah Kertas dan Logam','Ketentuan pelaksanaan Bank Indonesia tentang layanan kas bagi bank (jadwal, kuota, kemasan, dan standar sortasi)','UU No. 7 Tahun 2011 tentang Mata Uang','SOP internal pelaporan kas'],
+ rc:[
+  ['Laporan terlambat atau salah saji','Kalender pelaporan dengan pengingat, prinsip penyusun–pemeriksa–penyetuju, kunci data setelah rekonsiliasi.'],
+  ['Proyeksi meleset jauh','Review varians bulanan, penyesuaian asumsi musiman, koordinasi dengan unit bisnis.'],
+  ['Setoran ditolak karena kemasan atau sortasi tidak standar','Pemeriksaan awal kemasan dan sortasi sebelum pengiriman, pelatihan petugas pengolahan uang.'],
+  ['Selisih antara laporan dan fisik','Rekonsiliasi tiga arah: fisik, sistem, buku besar; berita acara untuk setiap selisih.'],
+  ['Sanksi administratif dari Bank Indonesia','Monitoring kepatuhan tenggat, register keterlambatan, eskalasi ke manajemen.']],
+ evid:['Rekapitulasi kebutuhan kas periodik','Laporan posisi likuiditas kas harian beserta bukti kirim','Laporan proyeksi kebutuhan kas bulanan','Berita acara setoran dan penarikan uang di Bank Indonesia','Kertas kerja analisis varians proyeksi terhadap realisasi'],
+ terms:['ULE / UTLE','Bundel / brood','Setoran dan bayaran','Proyeksi kas','Likuiditas kas','Cut-off time'],
+ ask:['Laporan apa saja yang menjadi tanggung jawab Anda dan berapa frekuensinya?','Bagaimana Anda memastikan angkanya akurat sebelum dikirim?','Apa yang Anda lakukan ketika ditemukan selisih menjelang tenggat?','Seberapa akurat proyeksi Anda, dan bagaimana Anda memperbaikinya?','Apa konsekuensinya jika laporan terlambat?']},
+
+{id:'put3',g:'PUT',code:'K.66SPP03.008.2',title:'Melakukan Supervisi Pengelolaan Kas',
+ el:[
+  {n:'Elemen 1',t:'Supervisi layanan kas.'},
+  {n:'Elemen 2',t:'Supervisi pemrosesan uang.'},
+  {n:'Elemen 3',t:'Supervisi pengelolaan uang di khazanah.'},
+  {n:'Elemen 4',t:'Supervisi pick up dan delivery service.'},
+  {n:'Elemen 5',t:'Supervisi penyetoran dan penarikan uang di Bank Indonesia.'},
+  {n:'Elemen 6',t:'Supervisi cash replenishment ATM dan CRM.'}],
+ scope:'Memastikan seluruh mata rantai kas berjalan sesuai ketentuan melalui pengawasan yang terencana dan terdokumentasi — dari loket layanan, ruang pemrosesan uang, khazanah, pengangkutan, transaksi dengan Bank Indonesia, sampai pengisian mesin.',
+ process:[
+  ['Tetapkan objek dan frekuensi','Tentukan apa yang disupervisi, seberapa sering, dan dengan metode apa (observasi, uji petik, penghitungan fisik).'],
+  ['Susun kriteria dan checklist','Turunkan dari SOP dan ketentuan sehingga temuan terukur, bukan berdasarkan kesan.'],
+  ['Laksanakan supervisi','Observasi langsung, uji petik dokumen dan fisik, cash opname terjadwal maupun mendadak.'],
+  ['Catat dan klasifikasi temuan','Pisahkan pelanggaran ketentuan, kelemahan proses, dan indikasi fraud; tetapkan tingkat risikonya.'],
+  ['Eskalasi sesuai bobot','Temuan berisiko tinggi atau indikasi fraud naik ke manajemen dan unit terkait pada hari yang sama.'],
+  ['Kawal tindak lanjut','Tetapkan pemilik tindakan dan tenggat; tutup temuan hanya dengan bukti perbaikan.'],
+  ['Laporkan dan evaluasi','Laporan berkala ke manajemen; analisis temuan berulang untuk memperbaiki akar masalah.']],
+ regs:['PBI No. 3 Tahun 2026 tentang Uang Rupiah Kertas dan Logam','POJK penerapan manajemen risiko bagi bank umum','Ketentuan penerapan strategi anti-fraud bagi lembaga jasa keuangan','SOP kas, khazanah, pengangkutan uang, dan pengisian ATM/CRM'],
+ rc:[
+  ['Selisih kas berulang di outlet tertentu','Uji petik lebih sering pada outlet berisiko, analisis akar masalah, pembinaan dan rotasi petugas.'],
+  ['Fraud oleh petugas kas atau kolusi dengan vendor','Pemisahan fungsi, cuti wajib, cash opname mendadak, rekaman CCTV dan log akses, evaluasi vendor berkala.'],
+  ['ATM/CRM kosong atau gagal transaksi','Monitoring kondisi mesin, rekonsiliasi harian jurnal terhadap fisik dan buku besar, pengelolaan retract dan reject bin.'],
+  ['Uang palsu lolos dari proses sortasi','Uji petik hasil sortasi, kalibrasi mesin, prosedur penahanan dan pelaporan uang yang diragukan keasliannya.'],
+  ['Akses khazanah tidak sah','Dual control kunci dan kombinasi, register akses, rekonsiliasi log terhadap jadwal kerja.'],
+  ['Supervisi tidak terdokumentasi','Kertas kerja baku, dokumentasi foto, register temuan dengan status tindak lanjut.']],
+ evid:['Rencana dan jadwal supervisi','Kertas kerja dan checklist supervisi yang Anda tanda tangani','Berita acara cash opname','Register temuan beserta status tindak lanjut','Laporan hasil supervisi ke manajemen','Bukti penutupan temuan'],
+ terms:['Cash opname','Uji petik','Cash replenishment','CRM','Retract / reject bin','Pemisahan fungsi','Cuti wajib','Tiga lini pertahanan'],
+ ask:['Bagaimana Anda menyusun rencana supervisi kas?','Temuan apa yang paling sering Anda dapatkan dan apa akar masalahnya?','Apa yang Anda lakukan ketika menemukan indikasi fraud?','Bagaimana Anda memastikan temuan benar-benar ditindaklanjuti?','Bagaimana Anda mengawasi pekerjaan vendor pengangkut uang?']},
+
+{id:'ptd1',g:'PTD',code:'K.66SPP01.006.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',
+ el:[
+  {n:'Elemen 1',t:'Menyusun kebijakan operasional dan pengelolaan risiko transfer kredit dan transfer debit.'},
+  {n:'Elemen 2',t:'Menetapkan kebijakan melalui pejabat dan forum yang berwenang.'},
+  {n:'Elemen 3',t:'Menerapkan kebijakan ke dalam sistem, limit, dan prosedur kerja.'},
+  {n:'Elemen 4',t:'Mengevaluasi efektivitas penerapan kebijakan.'},
+  {n:'Elemen 5',t:'Mengkinikan kebijakan mengikuti perubahan ketentuan dan risiko.'}],
+ scope:'Mengatur bagaimana bank memproses perpindahan dana: transfer kredit (perintah dari pengirim, misalnya BI-FAST, kliring kredit, BI-RTGS, transfer internal) dan transfer debit (penagihan atas perintah penerima, misalnya kliring debit cek dan bilyet giro, autodebet). Kebijakan mencakup kanal, limit, kewenangan, penanganan kegagalan, penyelesaian sengketa, dan kerangka pengendalian risikonya.',
+ process:[
+  ['Petakan kanal dan ketentuan','Inventarisasi seluruh kanal transfer beserta ketentuan penyelenggara infrastruktur dan batas waktu operasionalnya.'],
+  ['Identifikasi risiko per kanal','Risiko operasional, likuiditas intrahari, fraud, kepatuhan, hukum, dan reputasi.'],
+  ['Susun rancangan kebijakan','Cakupan layanan, limit dan kewenangan, prinsip empat mata, penanganan transaksi gagal, retur, dan pengembalian dana.'],
+  ['Uji bersama fungsi lain','Review oleh manajemen risiko, kepatuhan, hukum, teknologi informasi, dan audit intern.'],
+  ['Tetapkan melalui forum berwenang','Penetapan oleh pejabat atau komite sesuai kewenangan, dengan notulen dan dokumen penetapan.'],
+  ['Terapkan ke sistem dan orang','Parameter limit di sistem, perubahan SOP, sosialisasi dan pelatihan, kesiapan help desk.'],
+  ['Monitor indikator risiko','Volume transaksi gagal, keluhan nasabah, transaksi mencurigakan, selisih rekonsiliasi, pelanggaran batas waktu.'],
+  ['Evaluasi dan kinikan','Kaji ulang berkala dan setiap kali ada perubahan ketentuan atau insiden signifikan.']],
+ regs:['UU No. 3 Tahun 2011 tentang Transfer Dana','PBI No. 10 Tahun 2025 tentang Pengaturan Industri Sistem Pembayaran, berlaku 31 Maret 2026','PADG No. 32 Tahun 2025 sebagai ketentuan pelaksanaannya','Ketentuan penyelenggaraan BI-FAST, SKNBI, dan BI-RTGS','POJK No. 8 Tahun 2023 tentang APU, PPT, dan PPPSPM','POJK penerapan manajemen risiko dan POJK perlindungan konsumen sektor jasa keuangan'],
+ rc:[
+  ['Salah kredit atau salah rekening tujuan','Validasi nama terhadap nomor rekening, konfirmasi ulang sebelum eksekusi, prinsip empat mata untuk nominal besar.'],
+  ['Transaksi ganda','Kontrol idempotensi dan nomor referensi unik, deteksi duplikasi pada sistem, rekonsiliasi harian.'],
+  ['Fraud rekayasa sosial dan pengambilalihan akun','Pemantauan pola transaksi, batas transaksi baru, jeda untuk penerima baru, edukasi nasabah, verifikasi dua faktor.'],
+  ['Pencucian uang dan pelanggaran sanksi','Uji tuntas nasabah, penapisan daftar sanksi dan politically exposed person, pelaporan transaksi keuangan mencurigakan.'],
+  ['Gagal setelmen atau batas waktu terlewat','Manajemen antrean dan likuiditas intrahari, kalender batas waktu, prosedur eskalasi sebelum cut-off.'],
+  ['Gangguan sistem','Redundansi dan pusat pemulihan bencana, uji kesinambungan usaha, prosedur pemrosesan darurat.'],
+  ['Sengketa dan keluhan nasabah','SOP pengembalian dana dan penelusuran, batas waktu penanganan pengaduan, register sengketa.']],
+ evid:['Dokumen kebijakan dan SOP yang Anda susun','Matriks limit dan kewenangan','Risk register dan indikator risiko utama beserta pemantauannya','Notulen komite yang menetapkan kebijakan','Materi dan daftar hadir sosialisasi','Laporan evaluasi dan dokumen pengkinian kebijakan'],
+ terms:['Transfer kredit','Transfer debit','BI-FAST','SKNBI','BI-RTGS','Setelmen','Cut-off time','Proxy address','ISO 20022','SNAP','Nostro / vostro','Straight-through processing','Indikator risiko utama'],
+ ask:['Kebijakan apa yang pernah Anda susun atau kinikan untuk pemrosesan transfer?','Apa perbedaan penanganan transfer kredit dan transfer debit di kebijakan Anda?','Risiko terbesar di kanal mana, dan kontrol apa yang Anda pasang?','Bagaimana Anda menangani transaksi yang salah kredit?','Bagaimana Anda mengevaluasi bahwa kebijakan itu berjalan?']},
+
+{id:'ptd2',g:'PTD',code:'K.66SPP01.007.2',title:'Menetapkan Kebijakan Operasional dan Pengelolaan Risiko dalam Pemrosesan Transaksi Cek dan Bilyet Giro',
+ el:[
+  {n:'Elemen 1',t:'Menyusun kebijakan operasional dan pengelolaan risiko transaksi cek dan bilyet giro.'},
+  {n:'Elemen 2',t:'Menetapkan kebijakan beserta prosedur penatausahaan warkat.'},
+  {n:'Elemen 3',t:'Menerapkan kebijakan pada proses penerbitan, kliring, penolakan, dan pelaporan.'},
+  {n:'Elemen 4',t:'Mengevaluasi dan mengkinikan kebijakan.'}],
+ scope:'Mengatur siklus hidup warkat: pengadaan dan penatausahaan buku cek dan bilyet giro, penyerahan kepada nasabah, penerimaan warkat kliring, pengujian keabsahan, keputusan bayar atau tolak, penerbitan surat keterangan penolakan, pelaporan daftar hitam nasional, serta pembinaan nasabah penarik.',
+ process:[
+  ['Kelola pengadaan warkat','Spesifikasi dan unsur pengaman warkat, penomoran, penyimpanan terkendali, register serah terima.'],
+  ['Serahkan dan catat','Verifikasi identitas dan kewenangan penarik, pencatatan seri warkat pada rekening nasabah.'],
+  ['Terima dan uji keabsahan','Periksa syarat formal: nama bank tertarik, tanggal dan tempat penarikan, tanggal efektif, nominal dalam angka dan huruf, tanda tangan sesuai spesimen, keutuhan fisik dan unsur pengaman.'],
+  ['Proses kliring debit','Sampaikan ke penyelenggara kliring sesuai jadwal; perhatikan tenggang waktu pengunjukan.'],
+  ['Putuskan bayar atau tolak','Periksa kecukupan dana dan status rekening; tolak dengan alasan yang tepat bila tidak memenuhi syarat.'],
+  ['Terbitkan surat keterangan penolakan','Sampaikan kepada pemegang dan catat sebagai dasar pelaporan.'],
+  ['Laporkan daftar hitam nasional','Identifikasi penarik yang memenuhi kriteria, laporkan tepat waktu, lakukan pembinaan dan penutupan rekening bila diperlukan.'],
+  ['Evaluasi','Analisis tren penolakan, kaji ulang kebijakan dan materi edukasi nasabah.']],
+ regs:['PBI No. 18/41/PBI/2016 tentang Bilyet Giro','Kitab Undang-Undang Hukum Dagang sebagai dasar pengaturan cek','Ketentuan Bank Indonesia tentang Daftar Hitam Nasional penarik cek dan/atau bilyet giro kosong','Ketentuan penyelenggaraan SKNBI','UU No. 10 Tahun 2020 tentang Bea Meterai'],
+ rc:[
+  ['Warkat palsu atau dipalsukan','Pemeriksaan unsur pengaman, pencocokan spesimen tanda tangan, verifikasi ganda untuk nominal besar, konfirmasi ke penarik.'],
+  ['Penarikan cek atau bilyet giro kosong','Monitoring saldo dan kebiasaan penarik, pembinaan nasabah, pelaporan daftar hitam nasional, penutupan rekening sesuai kriteria.'],
+  ['Penolakan dengan alasan yang keliru','Checklist syarat formal, verifikasi berjenjang sebelum penolakan, pelatihan petugas kliring.'],
+  ['Keterlambatan pelaporan daftar hitam nasional','Kalender pelaporan, rekonsiliasi data penolakan terhadap data yang dilaporkan.'],
+  ['Warkat hilang atau dicuri','Register warkat, prosedur blokir dan pemblokiran seri, penyimpanan dengan akses terbatas.'],
+  ['Sengketa hukum atas penolakan','Dokumentasi lengkap dasar penolakan, arsip warkat dan surat keterangan penolakan, koordinasi dengan unit hukum.']],
+ evid:['Kebijakan dan SOP cek dan bilyet giro','Register penatausahaan warkat','Contoh surat keterangan penolakan yang Anda verifikasi','Laporan penolakan dan pelaporan daftar hitam nasional','Notulen komite dan dokumen penetapan kebijakan','Materi edukasi nasabah'],
+ terms:['Bilyet giro','Cek','Warkat','Tanggal penarikan','Tanggal efektif','Tenggang waktu pengunjukan','Kliring debit','SKP','DHN','Cerukan','Syarat formal'],
+ ask:['Bagaimana bank Anda menatausahakan warkat cek dan bilyet giro?','Apa saja syarat formal yang Anda periksa sebelum memproses bilyet giro?','Apa yang Anda lakukan bila menemukan ketidaksesuaian pada warkat?','Kapan seorang nasabah masuk daftar hitam nasional, dan siapa yang memutuskan?','Apa risiko terbesar dalam pemrosesan warkat dan bagaimana Anda mengendalikannya?']},
+
+{id:'ptd3',g:'PTD',code:'K.66SPP03.010.2',title:'Menetapkan Kebijakan Pengelolaan Kas',alias:'put1',shared:'Unit yang sama juga diujikan pada skema PUT — materi, risiko, dan buktinya identik.',
+ el:[
+  {n:'Elemen 1',t:'Menetapkan strategi pengelolaan kas.'},
+  {n:'Elemen 2',t:'Melakukan pengendalian risiko pengelolaan kas.'}]},
+
+{id:'ptd4',g:'PTD',code:'K.66SPP04.017.2',title:'Menetapkan Kebijakan dan Rencana Kerja Operasional Sistem Pembayaran Ritel Industri',
+ el:[
+  {n:'Elemen 1',t:'Menyiapkan, menyusun, menetapkan, dan mengevaluasi kebijakan untuk kondisi normal, tidak normal, dan darurat.'},
+  {n:'Elemen 2',t:'Menyusun, menetapkan, dan mengevaluasi rencana kerja operasional.'}],
+ scope:'Mengatur operasional layanan pembayaran ritel yang dipakai masyarakat sehari-hari — kartu debit dan kredit, uang elektronik, QRIS, transfer ritel, kanal digital, dan jaringan agen — untuk tiga keadaan: normal, tidak normal (gangguan sebagian atau lonjakan beban), dan darurat (bencana atau kegagalan menyeluruh).',
+ process:[
+  ['Inventarisasi layanan dan tingkat layanan','Daftar layanan ritel, volume, jam operasi, dan komitmen ketersediaan masing-masing.'],
+  ['Analisis dampak bisnis','Tetapkan layanan kritikal, target waktu pemulihan, dan batas kehilangan data yang dapat diterima.'],
+  ['Definisikan tiga keadaan','Kriteria terukur kapan status berubah dari normal menjadi tidak normal atau darurat, beserta siapa yang berwenang menyatakannya.'],
+  ['Susun kebijakan dan rencana kerja','Kapasitas sistem, kebutuhan SDM dan piket, anggaran, ketergantungan vendor, dan prosedur pemrosesan alternatif.'],
+  ['Tetapkan melalui forum berwenang','Penetapan dengan dokumentasi dan pemberitahuan kepada unit terkait.'],
+  ['Uji kesiapan','Uji kesinambungan usaha dan pemulihan bencana secara berkala, uji beban menjelang periode puncak.'],
+  ['Kelola insiden','Pemantauan sepanjang waktu, klasifikasi insiden, komunikasi krisis, dan kajian pascainsiden.'],
+  ['Evaluasi dan kinikan','Perbaiki kebijakan berdasarkan hasil uji, insiden nyata, dan perubahan ketentuan.']],
+ regs:['PBI No. 10 Tahun 2025 tentang Pengaturan Industri Sistem Pembayaran','PADG No. 32 Tahun 2025 sebagai ketentuan pelaksanaannya','Ketentuan Bank Indonesia tentang uang elektronik dan QRIS','POJK penyelenggaraan teknologi informasi oleh bank umum','POJK perlindungan konsumen sektor jasa keuangan','UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi'],
+ rc:[
+  ['Gangguan sistem pada jam sibuk','Redundansi, pusat pemulihan bencana aktif, pemantauan sepanjang waktu, prosedur peralihan yang sudah diuji.'],
+  ['Kapasitas tidak cukup saat lonjakan','Perencanaan kapasitas, uji beban sebelum periode puncak, mekanisme pembatasan laju transaksi.'],
+  ['Fraud kartu dan kanal digital','Pemantauan transaksi, autentikasi tambahan, tokenisasi, pengelolaan kunci dan enkripsi PIN.'],
+  ['Serangan siber','Pengujian keamanan berkala, segmentasi jaringan, rencana tanggap insiden siber, pencadangan terisolasi.'],
+  ['Ketergantungan pada vendor atau penyelenggara switching','Perjanjian tingkat layanan dengan sanksi, rencana alih daya dan strategi keluar, evaluasi vendor berkala.'],
+  ['Lonjakan keluhan konsumen','Kapasitas kanal pengaduan, batas waktu penyelesaian, komunikasi proaktif saat gangguan.']],
+ evid:['Dokumen kebijakan tiga kondisi operasional','Rencana kerja operasional beserta anggaran dan realisasinya','Hasil analisis dampak bisnis','Laporan uji kesinambungan usaha dan pemulihan bencana','Laporan insiden dan kajian pascainsiden','Notulen komite teknologi atau operasional'],
+ terms:['BCP / DRP','RTO / RPO','Analisis dampak bisnis','QRIS','Uang elektronik','Switching','GPN','SNAP','Kondisi tidak normal','Kondisi darurat'],
+ ask:['Bagaimana Anda mendefinisikan kondisi tidak normal dan darurat?','Layanan mana yang Anda tetapkan kritikal dan atas dasar apa?','Ceritakan satu insiden yang Anda tangani beserta keputusan Anda.','Bagaimana Anda menguji rencana kesinambungan usaha?','Bagaimana rencana kerja operasional Anda dievaluasi?']},
+
+{id:'stf1',g:'STF',code:'K.66SPP07.020.2',title:'Mengelola Proses Pembayaran dan Penerimaan Pembayaran dengan Instrumen Trade Finance',
+ el:[
+  {n:'Elemen 1',t:'Validasi penerbitan, perubahan, dan penerusan instrumen; penanganan klaim; pengujian dokumen; akseptasi dan pembayaran.'},
+  {n:'Elemen 2',t:'Validasi instruksi, akseptasi, dan pembayaran documentary collection.'},
+  {n:'Elemen 3',t:'Penyelesaian permasalahan internal dan eksternal atas transaksi trade finance.'}],
+ scope:'Mengelola pembayaran perdagangan berbasis dokumen: letter of credit, surat kredit berdokumen dalam negeri, documentary collection, bank garansi dan standby letter of credit. Inti pekerjaannya adalah menguji dokumen terhadap syarat instrumen dan memutuskan bayar, akseptasi, atau tolak dengan alasan yang sah.',
+ process:[
+  ['Terima dan verifikasi permohonan','Cek kewenangan pemohon, fasilitas dan limit, kelengkapan dokumen dasar transaksi.'],
+  ['Uji kepatuhan','Penapisan daftar sanksi atas pihak, bank, kapal, dan negara; periksa barang yang dibatasi serta kewajaran transaksi.'],
+  ['Terbitkan atau teruskan instrumen','Susun syarat yang jelas dan dapat dipenuhi; kirim melalui jaringan pesan antarbank; teruskan kepada penerima dengan verifikasi keaslian.'],
+  ['Kelola perubahan','Perubahan hanya sah bila disetujui pihak-pihak yang terikat; catat setiap versi.'],
+  ['Periksa dokumen','Uji terhadap syarat instrumen dan praktik perbankan internasional dalam batas waktu yang ditentukan aturan yang berlaku.'],
+  ['Putuskan dan beritahukan','Bila sesuai, lakukan akseptasi atau pembayaran. Bila ada ketidaksesuaian, beritahukan satu kali dengan menyebut seluruh ketidaksesuaian dan status dokumen.'],
+  ['Selesaikan pembayaran','Akseptasi wesel, pembayaran pada saat jatuh tempo, atau penggantian dana oleh bank yang ditunjuk.'],
+  ['Tangani sengketa','Koordinasi dengan nasabah, bank koresponden, unit hukum dan kepatuhan; dokumentasikan seluruh korespondensi.']],
+ regs:['UCP 600 dan ISBP 821 untuk letter of credit dan pemeriksaan dokumen','URC 522 untuk documentary collection','URDG 758 dan ISP98 untuk bank garansi serta standby letter of credit','Incoterms 2020 untuk pembagian risiko dan biaya pengiriman','UU No. 3 Tahun 2011 tentang Transfer Dana','POJK No. 8 Tahun 2023 tentang APU, PPT, dan PPPSPM','Ketentuan devisa dan penempatan devisa hasil ekspor sumber daya alam'],
+ rc:[
+  ['Ketidaksesuaian dokumen tidak terdeteksi','Pemeriksaan berlapis oleh dua petugas, checklist berbasis syarat instrumen, eskalasi ke spesialis untuk transaksi kompleks.'],
+  ['Dokumen pengangkutan palsu','Verifikasi ke pihak pengangkut, pemeriksaan kewajaran rute dan tanggal, kewaspadaan pada pola transaksi tidak lazim.'],
+  ['Pelanggaran sanksi internasional','Penapisan menyeluruh atas seluruh pihak dan sarana angkut, penolakan transaksi berisiko, konsultasi kepatuhan.'],
+  ['Risiko bank koresponden dan risiko negara','Limit per bank dan per negara, permintaan konfirmasi, pemantauan peringkat dan situasi negara.'],
+  ['Batas waktu pemeriksaan dokumen terlampaui','Sistem pengingat sejak dokumen diterima, pemantauan harian antrean, prosedur pemberitahuan ketidaksesuaian yang baku.'],
+  ['Pencucian uang melalui perdagangan','Uji kewajaran harga dan volume, pemeriksaan faktur ganda, pelaporan transaksi mencurigakan.'],
+  ['Kewajiban devisa hasil ekspor tidak terpenuhi','Pemantauan kewajiban nasabah eksportir, pengingat jatuh tempo, koordinasi dengan unit bisnis.']],
+ evid:['Berkas letter of credit lengkap: permohonan, pesan penerbitan, dan perubahannya','Checklist pemeriksaan dokumen yang Anda tanda tangani','Pemberitahuan ketidaksesuaian yang Anda terbitkan','Berita acara penyelesaian sengketa','Arsip korespondensi antarbank','Laporan transaksi trade finance'],
+ terms:['Letter of credit','Applicant / beneficiary','Issuing bank','Advising bank','Confirming bank','Discrepancy','Complying presentation','Bill of lading','SKBDN','Documentary collection','D/P dan D/A','Standby LC','UCP 600','Incoterms','DHE SDA'],
+ ask:['Ceritakan bagaimana Anda memvalidasi penerbitan sebuah letter of credit.','Ketidaksesuaian apa yang paling sering Anda temukan, dan bagaimana Anda menanganinya?','Apa yang terjadi bila pemberitahuan ketidaksesuaian terlambat disampaikan?','Bagaimana Anda memastikan transaksi tidak melanggar sanksi internasional?','Ceritakan satu sengketa trade finance yang Anda selesaikan.']},
+
+{id:'stf2',g:'STF',code:'K.66SPP01.004.2',title:'Melakukan Supervisi atas Pemrosesan Transaksi Transfer Kredit dan Transfer Debit',
+ el:[
+  {n:'Elemen 1',t:'Melakukan supervisi, tindak lanjut, administrasi, evaluasi, dan pelaporan hasil supervisi.'},
+  {n:'Elemen 2',t:'Melakukan identifikasi risiko, mitigasi risiko, dan evaluasi penerapan mitigasi.'}],
+ scope:'Mengawasi jalannya pemrosesan transfer agar sesuai kebijakan dan ketentuan: memilih sampel transaksi berbasis risiko, menguji kepatuhan proses, menemukan penyimpangan, mengawal perbaikannya, dan melaporkan hasilnya kepada manajemen.',
+ process:[
+  ['Susun rencana supervisi','Tentukan objek, populasi, metode sampling berbasis risiko, dan frekuensinya.'],
+  ['Laksanakan pengujian','Uji petik transaksi, telaah laporan pengecualian, observasi proses, wawancara petugas.'],
+  ['Identifikasi dan klasifikasi temuan','Bedakan penyimpangan prosedur, kelemahan sistem, dan indikasi fraud; tetapkan bobot risikonya.'],
+  ['Analisis akar masalah','Cari penyebab, bukan sekadar gejala; kenali temuan yang berulang.'],
+  ['Rumuskan rekomendasi','Tindakan perbaikan dengan pemilik dan tenggat yang jelas.'],
+  ['Administrasikan','Kertas kerja, register temuan, dan status tindak lanjut yang selalu dimutakhirkan.'],
+  ['Laporkan','Laporan berkala ke manajemen dan komite, dengan eskalasi untuk temuan berisiko tinggi.'],
+  ['Evaluasi efektivitas mitigasi','Uji ulang setelah perbaikan; tutup temuan hanya dengan bukti.']],
+ regs:['UU No. 3 Tahun 2011 tentang Transfer Dana','PBI No. 10 Tahun 2025 tentang Pengaturan Industri Sistem Pembayaran','POJK No. 8 Tahun 2023 tentang APU, PPT, dan PPPSPM','POJK penerapan manajemen risiko bagi bank umum','POJK perlindungan konsumen sektor jasa keuangan'],
+ rc:[
+  ['Transaksi mencurigakan lolos dari pemantauan','Sampling berbasis risiko, penyelarasan parameter pemantauan, pelatihan ulang petugas, pelaporan ke unit APU-PPT.'],
+  ['Pelanggaran limit dan kewenangan','Laporan pengecualian harian, rekonsiliasi kewenangan sistem terhadap matriks jabatan, sanksi internal.'],
+  ['Rekening sementara menggantung','Pemantauan umur saldo, target penyelesaian, eskalasi bertingkat.'],
+  ['Keterlambatan pengembalian dana dan penyelesaian keluhan','Pemantauan batas waktu penanganan, dashboard tunggakan, koordinasi lintas unit.'],
+  ['Temuan berulang','Analisis akar masalah, perbaikan proses dan sistem, bukan sekadar teguran individu.'],
+  ['Kualitas supervisi tidak konsisten','Kertas kerja baku, pedoman sampling, review berjenjang atas hasil supervisi.']],
+ evid:['Rencana dan kertas kerja supervisi','Laporan hasil supervisi berkala','Register temuan beserta status tindak lanjut','Analisis akar masalah','Bukti penutupan temuan','Data indikator risiko utama dan pelaporannya'],
+ terms:['Uji petik','Sampling berbasis risiko','Laporan pengecualian','Rekening sementara','LTKM / LTKT','Analisis akar masalah','Temuan berulang','Tiga lini pertahanan','Indikator risiko utama','Risk appetite'],
+ ask:['Bagaimana Anda menentukan transaksi mana yang disupervisi?','Temuan paling signifikan apa yang pernah Anda dapatkan?','Bagaimana Anda membedakan kesalahan proses dengan indikasi fraud?','Bagaimana Anda memastikan mitigasi benar-benar efektif?','Apa yang Anda lakukan ketika temuan yang sama muncul lagi?']},
+
+{id:'stf3',g:'STF',code:'K.66SPP06.006.2',title:'Mengelola Operasional Pembayaran Transaksi Tresuri',
+ el:[
+  {n:'Elemen 1',t:'Menyusun kebijakan, rencana kerja, anggaran, dan memantau progres operasional pembayaran tresuri.'},
+  {n:'Elemen 2',t:'Menyiapkan rencana kesinambungan usaha untuk kondisi tidak normal dan darurat.'},
+  {n:'Elemen 3',t:'Mengelola risiko operasional, tata kelola, kepatuhan, serta evaluasi dan tindak lanjutnya.'}],
+ scope:'Menjalankan sisi penyelesaian transaksi tresuri — valuta asing, pasar uang, surat berharga, dan derivatif — mulai dari konfirmasi kesepakatan, pencocokan, instruksi pembayaran, setelmen, rekonsiliasi rekening nostro, sampai penyelesaian selisih. Fungsi ini terpisah tegas dari yang melakukan transaksi.',
+ process:[
+  ['Terima dan catat kesepakatan','Tiket transaksi dari front office masuk ke sistem dengan seluruh atributnya.'],
+  ['Konfirmasi dan cocokkan','Konfirmasi ke pihak lawan dan pencocokan otomatis; selisih ditahan sampai tuntas.'],
+  ['Validasi instruksi setelmen','Gunakan instruksi setelmen baku yang tersimpan; perubahan hanya melalui persetujuan ganda dan verifikasi terpisah.'],
+  ['Siapkan pembayaran','Susun pesan pembayaran, periksa tanggal valuta, dan pastikan ketersediaan dana serta batas waktu tercapai.'],
+  ['Lepas pembayaran','Prinsip empat mata pada pelepasan pesan; pemisahan tugas antara penyusun dan pelepas.'],
+  ['Rekonsiliasi nostro','Cocokkan mutasi nostro harian; investigasi selisih pada hari yang sama.'],
+  ['Selesaikan selisih dan klaim','Klaim bunga atas keterlambatan, koreksi, dan dokumentasi penyelesaiannya.'],
+  ['Laporkan dan evaluasi','Laporan progres, realisasi anggaran, kejadian risiko operasional, dan tindak lanjut temuan.']],
+ regs:['Ketentuan Bank Indonesia tentang pasar uang dan pasar valuta asing','PBI No. 19/5/PBI/2017 tentang Sertifikasi Tresuri dan Penerapan Kode Etik Pasar','Kode etik pasar keuangan Indonesia','POJK penerapan manajemen risiko bagi bank umum','POJK penyelenggaraan teknologi informasi oleh bank umum','POJK No. 8 Tahun 2023 tentang APU, PPT, dan PPPSPM'],
+ rc:[
+  ['Risiko setelmen antarwaktu zona','Setelmen secara bersamaan melalui mekanisme yang mengurangi risiko, netting, limit per pihak lawan.'],
+  ['Salah bayar karena instruksi setelmen keliru','Basis data instruksi setelmen terkendali, persetujuan ganda atas perubahan, verifikasi melalui kanal terpisah.'],
+  ['Konfirmasi tidak cocok','Pencocokan otomatis, aturan penahanan pembayaran sampai konfirmasi cocok, eskalasi harian.'],
+  ['Kolusi antara pelaksana transaksi dan penyelesai','Pemisahan tegas front, middle, dan back office; cuti wajib; pemantauan transaksi di luar harga pasar.'],
+  ['Batas waktu nostro terlewat','Kalender batas waktu per mata uang, pemantauan posisi intrahari, prosedur pembayaran darurat.'],
+  ['Gangguan sistem tresuri','Rencana kesinambungan usaha khusus tresuri, lokasi kerja cadangan, prosedur setelmen manual terkendali.'],
+  ['Selisih rekonsiliasi menggantung','Pemantauan umur selisih, target penyelesaian, pelaporan ke komite.']],
+ evid:['Kebijakan dan rencana kerja operasional tresuri','Anggaran dan laporan realisasinya','Dokumen dan hasil uji rencana kesinambungan usaha','Register risiko operasional dan kejadian risiko','Laporan rekonsiliasi nostro beserta penyelesaian selisih','Notulen komite dan bukti tindak lanjut temuan'],
+ terms:['Front / middle / back office','Deal ticket','Konfirmasi','SSI','Nostro / vostro','Tanggal valuta','Netting','Risiko setelmen','Cut-off time','ALCO','Sertifikasi tresuri'],
+ ask:['Bagaimana alur penyelesaian transaksi tresuri di tempat Anda?','Bagaimana Anda memastikan instruksi setelmen tidak disalahgunakan?','Apa yang Anda lakukan ketika konfirmasi tidak cocok menjelang batas waktu?','Bagaimana rencana kesinambungan usaha tresuri Anda diuji?','Kejadian risiko operasional apa yang pernah Anda tangani?']}
+];
+
+const REGS=[
+ ['UU No. 4 Tahun 2023','Pengembangan dan Penguatan Sektor Keuangan','Semua','Penguatan kewenangan Bank Indonesia atas sistem pembayaran dan pengelolaan rupiah; arah konsolidasi pengaturan industri.'],
+ ['UU No. 3 Tahun 2011','Transfer Dana','PTD, STF','Siapa pengirim asal dan penerima, kapan perintah transfer tidak dapat dibatalkan, tanggung jawab bank atas keterlambatan dan kesalahan.'],
+ ['UU No. 7 Tahun 2011','Mata Uang','PUT','Kewajiban penggunaan rupiah di wilayah NKRI, ciri keaslian uang, kewenangan pengelolaan rupiah.'],
+ ['PBI No. 10 Tahun 2025','Pengaturan Industri Sistem Pembayaran — berlaku 31 Maret 2026','PTD, STF','Izin penyedia jasa pembayaran, penetapan penyelenggara infrastruktur, kepesertaan infrastruktur, tata kelola, manajemen risiko, dan pelindungan konsumen.'],
+ ['PADG No. 32 Tahun 2025','Ketentuan pelaksanaan pengaturan industri sistem pembayaran','PTD','Rincian teknis klasifikasi penyelenggara, aktivitas, dan kewajiban pelaporan.'],
+ ['PBI No. 3 Tahun 2026','Uang Rupiah Kertas dan Logam — mencabut PBI No. 21/10/PBI/2019','PUT','Layanan kas Bank Indonesia, pengolahan dan penukaran uang, kewajiban penyedia jasa pengolahan uang rupiah, standar uang layak edar.'],
+ ['PBI No. 18/41/PBI/2016','Bilyet Giro','PTD','Syarat formal bilyet giro, tanggal penarikan dan tanggal efektif, tenggang waktu pengunjukan, dan sifat bilyet giro yang tidak dapat dipindahtangankan.'],
+ ['Ketentuan DHN','Daftar Hitam Nasional penarik cek dan/atau bilyet giro kosong','PTD','Kriteria dan tata cara pencantuman penarik, kewajiban bank melaporkan, serta konsekuensi bagi nasabah.'],
+ ['POJK No. 8 Tahun 2023','APU, PPT, dan PPPSPM di sektor jasa keuangan','Semua','Uji tuntas nasabah dan uji tuntas lanjutan, pemilik manfaat, penapisan daftar sanksi, pelaporan transaksi mencurigakan.'],
+ ['POJK Manajemen Risiko','Penerapan manajemen risiko bagi bank umum','Semua','Empat pilar penerapan: pengawasan aktif pengurus, kecukupan kebijakan dan limit, proses identifikasi sampai pengendalian, dan sistem pengendalian intern.'],
+ ['POJK Teknologi Informasi','Penyelenggaraan teknologi informasi oleh bank umum','PTD, STF','Kesinambungan usaha dan pusat pemulihan bencana, pengelolaan alih daya, keamanan siber, pelaporan insiden.'],
+ ['POJK Perlindungan Konsumen','Pelindungan konsumen sektor jasa keuangan','PTD','Transparansi produk, batas waktu penanganan pengaduan, tanggung jawab atas kerugian konsumen.'],
+ ['PBI No. 19/5/PBI/2017','Sertifikasi Tresuri dan Penerapan Kode Etik Pasar','STF','Kewajiban sertifikasi pelaku tresuri sesuai jenjang, penerapan kode etik pasar, dan sanksinya.'],
+ ['UCP 600 / ISBP 821','Ketentuan seragam Kamar Dagang Internasional untuk letter of credit','STF','Prinsip kemandirian instrumen terhadap kontrak dasar, batas waktu pemeriksaan dokumen, tata cara pemberitahuan ketidaksesuaian.'],
+ ['URC 522 / URDG 758 / ISP98','Documentary collection, bank garansi, dan standby letter of credit','STF','Perbedaan kewajiban bank pada collection dibanding letter of credit; sifat tanpa syarat pada garansi.'],
+ ['Incoterms 2020','Terminologi perdagangan internasional','STF','Titik perpindahan risiko dan pembagian biaya — sering dikaitkan dengan syarat dokumen pengangkutan dan asuransi.'],
+ ['UU No. 27 Tahun 2022','Pelindungan Data Pribadi','Semua','Dasar pemrosesan data nasabah, kewajiban pengamanan, dan pemberitahuan kegagalan pelindungan data.'],
+ ['BSPI 2030','Blueprint Sistem Pembayaran Indonesia 2030','Semua','Lima inisiatif: infrastruktur, industri, inovasi, internasional, dan rupiah digital — arah pengembangan sistem pembayaran nasional.']
+];
+
+const GLOSS=[
+ ['Pagu kas','Batas maksimum kas yang boleh dipegang sebuah outlet atau khazanah pada satu waktu, ditetapkan agar kas tidak menganggur sekaligus cukup melayani nasabah.'],
+ ['Khazanah','Ruang penyimpanan uang bank dengan pengamanan khusus dan akses ganda; pusat dari seluruh siklus kas outlet.'],
+ ['Kas titipan','Uang milik Bank Indonesia yang dititipkan pada bank tertentu untuk melayani kebutuhan kas di wilayah yang jauh dari kantor Bank Indonesia.'],
+ ['ULE / UTLE','Uang Layak Edar dan Uang Tidak Layak Edar. UTLE wajib dipisahkan dan disetorkan ke Bank Indonesia, tidak boleh diedarkan kembali.'],
+ ['Clean money policy','Kebijakan menjaga kualitas uang yang beredar: hanya uang layak edar yang dikeluarkan kembali kepada masyarakat.'],
+ ['PJPUR','Penyedia Jasa Pengolahan Uang Rupiah — pihak berizin yang melakukan pengolahan, penyimpanan, dan/atau pengangkutan uang atas nama bank.'],
+ ['Cash opname','Penghitungan fisik uang dan pencocokannya dengan catatan; bisa terjadwal maupun mendadak.'],
+ ['Dual custody','Dua pemegang kewenangan berbeda harus hadir bersama untuk membuka khazanah atau memindahkan uang.'],
+ ['Cash in transit','Uang dalam pengangkutan. Risikonya dikelola melalui vendor berizin, pengawalan, dan pertanggungan asuransi.'],
+ ['Bundel / brood','Satuan kemasan uang kertas: satu bundel berisi 100 lembar, satu brood berisi 10 bundel. Kemasan yang tidak standar dapat membuat setoran ditolak.'],
+ ['Setoran dan bayaran','Istilah layanan kas Bank Indonesia: setoran adalah uang yang disetorkan bank ke Bank Indonesia, bayaran adalah uang yang ditarik bank dari Bank Indonesia.'],
+ ['Proyeksi kas','Perkiraan kebutuhan uang tunai pada periode mendatang, disusun dari pola historis, musiman, dan rencana bisnis.'],
+ ['Likuiditas kas','Kecukupan uang tunai untuk memenuhi permintaan nasabah pada hari berjalan — berbeda dari likuiditas neraca.'],
+ ['Cash replenishment','Pengisian ulang uang pada ATM atau mesin setor tarik, termasuk rekonsiliasi jurnal mesin terhadap fisik.'],
+ ['CRM','Cash Recycling Machine — mesin yang menerima setoran tunai dan mengeluarkannya kembali sebagai penarikan setelah melewati verifikasi keaslian.'],
+ ['Retract / reject bin','Kotak penampung uang yang ditarik kembali oleh mesin karena tidak diambil nasabah, atau ditolak karena diragukan. Keduanya wajib direkonsiliasi terpisah.'],
+ ['Uji petik','Pemeriksaan atas sebagian populasi yang dipilih dengan metode tertentu untuk menyimpulkan kondisi keseluruhan.'],
+ ['Pemisahan fungsi','Pemecahan satu proses ke beberapa orang sehingga tidak ada satu pihak yang menguasai seluruh siklus transaksi.'],
+ ['Cuti wajib','Kewajiban petugas pada posisi berisiko untuk mengambil cuti berturut-turut, agar penyimpangan yang disembunyikan terungkap saat digantikan.'],
+ ['Tiga lini pertahanan','Lini pertama unit operasional pemilik risiko, lini kedua manajemen risiko dan kepatuhan, lini ketiga audit intern.'],
+ ['Transfer kredit','Perpindahan dana atas perintah pengirim kepada penerima — misalnya transfer melalui BI-FAST, kliring kredit, atau BI-RTGS.'],
+ ['Transfer debit','Penagihan dana dari rekening pihak lain atas dasar kewenangan yang diberikan — misalnya kliring cek dan bilyet giro atau autodebet.'],
+ ['BI-FAST','Infrastruktur pembayaran ritel Bank Indonesia yang memproses transfer secara seketika dan tersedia sepanjang waktu.'],
+ ['SKNBI','Sistem Kliring Nasional Bank Indonesia — memproses kliring kredit dan kliring debit secara berjadwal dengan setelmen neto.'],
+ ['BI-RTGS','Sistem setelmen dana antarbank bernilai besar yang diselesaikan seketika transaksi per transaksi.'],
+ ['Setelmen','Penyelesaian akhir kewajiban pembayaran sehingga dana benar-benar berpindah dan tidak dapat ditarik kembali.'],
+ ['Cut-off time','Batas waktu penerimaan instruksi untuk diproses pada hari yang sama. Terlewat sedikit saja berarti transaksi bergeser ke hari berikutnya.'],
+ ['Proxy address','Pengenal pengganti nomor rekening — misalnya nomor telepon atau surel — yang dipetakan ke rekening tujuan.'],
+ ['ISO 20022','Standar pesan keuangan yang membawa data terstruktur lebih kaya, dipakai luas pada infrastruktur pembayaran modern.'],
+ ['SNAP','Standar Nasional Open API Pembayaran — standar antarmuka agar layanan pembayaran antarpenyelenggara saling terhubung secara seragam.'],
+ ['Nostro / vostro','Nostro: rekening bank kita di bank lain. Vostro: rekening bank lain di bank kita. Rekonsiliasi nostro adalah kontrol inti pada setelmen lintas bank.'],
+ ['Straight-through processing','Pemrosesan transaksi dari ujung ke ujung tanpa campur tangan manual; menurunkan risiko salah ketik tetapi menuntut kontrol otomatis yang kuat.'],
+ ['Indikator risiko utama','Ukuran terpilih yang memberi peringatan dini naiknya eksposur risiko, misalnya jumlah transaksi gagal atau umur selisih rekonsiliasi.'],
+ ['Bilyet giro','Surat perintah tertulis dari nasabah kepada bank untuk memindahbukukan dana kepada penerima. Tidak dapat diuangkan tunai dan tidak dapat dipindahtangankan.'],
+ ['Cek','Surat perintah tanpa syarat untuk membayar sejumlah uang kepada pemegang; dapat diuangkan tunai dan dapat dipindahtangankan.'],
+ ['Warkat','Dokumen fisik alat pembayaran yang diproses melalui kliring, seperti cek dan bilyet giro.'],
+ ['Tanggal penarikan','Tanggal penerbitan warkat oleh penarik; menjadi titik awal penghitungan tenggang waktu pengunjukan.'],
+ ['Tanggal efektif','Tanggal mulai berlakunya perintah pada bilyet giro. Sebelum tanggal ini, bilyet giro belum dapat diproses.'],
+ ['Tenggang waktu pengunjukan','Rentang waktu bilyet giro dapat ditunjukkan kepada bank, dihitung sejak tanggal penarikan. Lewat dari itu, warkat ditolak karena kedaluwarsa.'],
+ ['Kliring debit','Mekanisme penagihan warkat antarbank melalui penyelenggara kliring, berujung pada setelmen neto.'],
+ ['SKP','Surat Keterangan Penolakan — dokumen yang diterbitkan bank tertarik ketika warkat ditolak, beserta alasan penolakannya.'],
+ ['DHN','Daftar Hitam Nasional — daftar penarik cek atau bilyet giro kosong yang memenuhi kriteria; berakibat penutupan rekening dan pembatasan di seluruh industri.'],
+ ['Cerukan','Saldo debit pada rekening giro akibat penarikan melebihi dana tersedia tanpa fasilitas kredit.'],
+ ['Syarat formal','Unsur yang wajib ada pada warkat agar sah diproses. Satu unsur hilang sudah cukup menjadi dasar penolakan.'],
+ ['BCP / DRP','Rencana kesinambungan usaha dan rencana pemulihan bencana: bagaimana layanan tetap berjalan dan bagaimana sistem dipulihkan.'],
+ ['RTO / RPO','Target waktu pemulihan layanan dan batas maksimum data yang boleh hilang. Keduanya harus ditetapkan sebelum, bukan sesudah, insiden.'],
+ ['Analisis dampak bisnis','Kajian yang menetapkan layanan mana kritikal dan seberapa cepat harus pulih; menjadi dasar seluruh rencana kesinambungan usaha.'],
+ ['QRIS','Standar kode QR pembayaran nasional yang membuat satu kode dapat dibaca seluruh aplikasi pembayaran.'],
+ ['Uang elektronik','Nilai uang yang disimpan pada media elektronik, diterbitkan atas dana yang disetorkan lebih dulu, dan bukan simpanan.'],
+ ['Switching','Penyelenggara yang meneruskan dan merutekan data transaksi antarpihak dalam ekosistem pembayaran.'],
+ ['GPN','Gerbang Pembayaran Nasional — interkoneksi dan interoperabilitas instrumen pembayaran ritel domestik.'],
+ ['Letter of credit','Janji bayar bank penerbit kepada penerima sepanjang dokumen yang diserahkan sesuai syarat; mandiri terhadap kontrak dagangnya.'],
+ ['Applicant / beneficiary','Applicant adalah pemohon (umumnya importir), beneficiary adalah penerima manfaat (umumnya eksportir).'],
+ ['Issuing bank','Bank yang menerbitkan letter of credit dan memikul kewajiban bayar bila dokumen sesuai.'],
+ ['Advising bank','Bank yang meneruskan letter of credit kepada penerima setelah memastikan keasliannya; tanpa kewajiban membayar.'],
+ ['Confirming bank','Bank yang menambahkan janji bayarnya sendiri di atas janji bank penerbit, sehingga menanggung risiko bank penerbit dan risiko negaranya.'],
+ ['Discrepancy','Ketidaksesuaian dokumen terhadap syarat letter of credit. Harus diberitahukan sekaligus, lengkap, dan dalam batas waktu yang ditentukan.'],
+ ['Complying presentation','Penyerahan dokumen yang sesuai dengan syarat instrumen, ketentuan yang berlaku, dan praktik perbankan internasional.'],
+ ['Bill of lading','Dokumen pengangkutan laut yang sekaligus menjadi bukti kepemilikan barang; salah satu dokumen paling sering bermasalah.'],
+ ['SKBDN','Surat Kredit Berdokumen Dalam Negeri — instrumen sejenis letter of credit untuk perdagangan di dalam negeri.'],
+ ['Documentary collection','Penagihan melalui bank dengan menyerahkan dokumen; bank bertindak sebagai penyalur, tanpa menjamin pembayaran.'],
+ ['D/P dan D/A','Documents against Payment: dokumen diserahkan setelah dibayar. Documents against Acceptance: dokumen diserahkan setelah wesel diakseptasi.'],
+ ['Standby LC','Instrumen yang berfungsi sebagai jaminan; dicairkan justru ketika pihak yang dijamin gagal memenuhi kewajibannya.'],
+ ['UCP 600','Ketentuan seragam Kamar Dagang Internasional yang menjadi rujukan utama praktik letter of credit di seluruh dunia.'],
+ ['Incoterms','Terminologi baku yang menetapkan di titik mana risiko dan biaya berpindah dari penjual ke pembeli.'],
+ ['DHE SDA','Devisa hasil ekspor sumber daya alam yang wajib ditempatkan di sistem keuangan dalam negeri sesuai ketentuan yang berlaku.'],
+ ['Laporan pengecualian','Daftar transaksi atau kejadian yang menyimpang dari parameter normal; alat kerja utama fungsi supervisi.'],
+ ['Rekening sementara','Rekening penampungan untuk transaksi yang belum tuntas. Saldo yang menggantung lama adalah tanda bahaya klasik.'],
+ ['LTKM / LTKT','Laporan Transaksi Keuangan Mencurigakan dan Laporan Transaksi Keuangan Tunai yang wajib disampaikan kepada PPATK.'],
+ ['Analisis akar masalah','Penelusuran penyebab mendasar sebuah temuan, agar perbaikan tidak berhenti pada gejalanya.'],
+ ['Temuan berulang','Temuan yang muncul lagi setelah dinyatakan selesai; menandakan perbaikan sebelumnya hanya bersifat sementara.'],
+ ['Risk appetite','Tingkat risiko yang bersedia diambil bank untuk mencapai sasarannya, ditetapkan pengurus dan diturunkan menjadi limit.'],
+ ['Front / middle / back office','Front melakukan transaksi, middle mengukur dan mengawasi risiko, back menyelesaikan dan mencatat. Ketiganya wajib terpisah.'],
+ ['Deal ticket','Catatan kesepakatan transaksi tresuri yang menjadi dasar seluruh proses penyelesaian berikutnya.'],
+ ['Konfirmasi','Pencocokan rincian transaksi dengan pihak lawan sebelum pembayaran dilepas; selisih berarti pembayaran ditahan.'],
+ ['SSI','Standard Settlement Instruction — instruksi setelmen baku pihak lawan. Perubahannya adalah titik rawan fraud yang klasik.'],
+ ['Tanggal valuta','Tanggal dana efektif berpindah. Salah tanggal valuta menimbulkan klaim bunga dari pihak lawan.'],
+ ['Netting','Penyelesaian atas posisi neto dari banyak transaksi, sehingga arus dana dan risiko setelmen mengecil.'],
+ ['Risiko setelmen','Risiko satu pihak sudah menyerahkan dananya sementara pihak lawan belum — mengemuka pada transaksi valuta asing lintas zona waktu.'],
+ ['ALCO','Asset and Liability Committee — forum yang mengarahkan pengelolaan aset, kewajiban, likuiditas, dan risiko pasar bank.'],
+ ['Sertifikasi tresuri','Kewajiban sertifikasi bagi pelaku tresuri sesuai jenjangnya, disertai penerapan kode etik pasar.']
+];
+
+const CHECKS=[
+ ['Penguasaan standar',[
+  'Saya dapat menyebutkan seluruh unit kompetensi yang saya ajukan beserta skemanya.',
+  'Saya memahami elemen dan kriteria unjuk kerja setiap unit, bukan hanya judulnya.',
+  'Saya dapat menjelaskan ruang lingkup pekerjaan setiap unit dengan bahasa saya sendiri.',
+  'Saya mengetahui dasar ketentuan yang mengatur pekerjaan saya dan berani menyebutnya.']],
+ ['Bukti dan pengalaman',[
+  'Setiap unit sudah memiliki minimal satu kasus nyata yang saya tangani langsung.',
+  'Setiap kasus sudah memiliki bukti dokumen yang benar-benar tersedia.',
+  'Saya dapat menjelaskan peran pribadi saya pada setiap bukti, bukan peran tim.',
+  'Semua bukti saya lolos saringan valid, autentik, mutakhir, dan memadai.',
+  'Saya tahu di mana setiap dokumen disimpan dan bagaimana kebenarannya diverifikasi.']],
+ ['Kedalaman teknis',[
+  'Saya dapat menyebutkan tiga risiko utama pada setiap unit beserta kontrolnya.',
+  'Saya dapat menjelaskan keputusan yang pernah saya ambil beserta pertimbangannya.',
+  'Saya dapat menjawab pertanyaan pengandaian: "bagaimana jika kondisinya berbeda?".',
+  'Saya dapat menyebutkan hasil pekerjaan saya dalam angka, bukan sekadar kata sifat.',
+  'Saya dapat menjelaskan perbaikan yang saya usulkan atau jalankan.']],
+ ['Kesiapan hari-H',[
+  'Saya sudah menjalani role play sampai tuntas untuk minimal lima unit.',
+  'Saya terbiasa menjawab dengan kata "saya", bukan "kami".',
+  'Berkas portofolio sudah tersusun mengikuti urutan unit kompetensi.',
+  'Saya sudah menyiapkan satu lembar ringkasan unit, kasus, dan bukti.',
+  'Saya siap mengatakan "tidak tahu" dengan tenang bila memang belum pernah menanganinya.']]
+];
+
+/* ---- Role play: satu skenario per unit ---- */
+const SC={
+put1:{open:'Silakan ceritakan satu pengalaman ketika Anda merumuskan atau mengubah kebijakan maupun strategi pengelolaan kas di unit kerja Anda.',
+ probes:[
+  {q:'Data apa yang Anda pakai sebagai dasar, dan bagaimana Anda mengolahnya menjadi angka pagu?',why:'Asesor menguji apakah keputusan Anda berbasis analisis atau sekadar melanjutkan kebiasaan.'},
+  {q:'Apa dasar ketentuannya — internal maupun ketentuan Bank Indonesia?',why:'Menguji penguasaan Anda atas kerangka kepatuhan pekerjaan sendiri.'},
+  {q:'Risiko apa yang Anda identifikasi, dan kontrol apa yang Anda pasang untuk masing-masing?',why:'Menguji kemampuan menghubungkan risiko dengan kontrol yang setara, bukan menyebut daftar umum.'},
+  {q:'Bagaimana Anda tahu kebijakan itu berjalan efektif? Apa indikatornya?',why:'Menguji siklus penuh: menetapkan, menerapkan, mengevaluasi.'},
+  {q:'Bukti apa yang dapat Anda tunjukkan bahwa Anda yang merumuskannya, bukan menjalankan rumusan orang lain?',why:'Menguji keaslian bukti dan kontribusi pribadi.'}],
+ model:[
+  ['KASUS','Pada awal 2025 kas di enam outlet wilayah saya berulang kali melampaui pagu, sementara dua outlet lain justru sering kekurangan menjelang akhir pekan.'],
+  ['PERAN','Saya penyelia pengelolaan kas wilayah, dengan kewenangan mengusulkan perubahan pagu dan pola distribusi untuk ditetapkan Pemimpin Divisi.'],
+  ['TINDAKAN','Saya tarik data realisasi kas 24 bulan per outlet, saya pisahkan pola harian, pola tanggal gajian, dan pola hari besar, lalu saya susun usulan pagu baru beserta jadwal pick up yang berbeda untuk outlet bersaldo tinggi.'],
+  ['DASAR','Saya mengacu pada kebijakan pengelolaan kas internal dan ketentuan Bank Indonesia mengenai layanan kas dan kualitas uang layak edar, serta batas pertanggungan asuransi cash in safe kami.'],
+  ['RISIKO','Dua risiko utama: kas menganggur yang menimbulkan biaya dan menambah eksposur fisik, serta kekurangan kas yang berdampak pada layanan dan reputasi.'],
+  ['KONTROL','Saya usulkan pagu per outlet dengan buffer musiman, cash pooling antar-outlet berdekatan, penyetoran rutin ke Bank Indonesia, serta pemantauan harian rasio kas terhadap pagu dengan eskalasi bila terlampaui dua hari berturut-turut.'],
+  ['HASIL','Dalam enam bulan, rata-rata kelebihan pagu turun dari sebelas kejadian per bulan menjadi dua, dan tidak ada lagi outlet yang kehabisan kas pada akhir pekan.'],
+  ['BUKTI','Bukti saya: kertas kerja analisis yang saya susun, memo usulan dengan nama saya sebagai penyusun, notulen rapat penetapan, dan laporan monitoring bulanan.']]},
+
+put2:{open:'Laporan kas apa saja yang menjadi tanggung jawab Anda terhadap Bank Indonesia, dan bagaimana Anda memastikannya akurat?',
+ probes:[
+  {q:'Dari mana datanya berasal dan bagaimana Anda merekonsiliasinya sebelum laporan dikunci?',why:'Menguji pemahaman Anda atas rantai data, bukan sekadar pengoperasian aplikasi.'},
+  {q:'Apa yang Anda lakukan ketika menemukan selisih pada H-1 tenggat pelaporan?',why:'Menguji keputusan di bawah tekanan waktu dan keberanian melakukan eskalasi.'},
+  {q:'Seberapa akurat proyeksi Anda selama ini, dan bagaimana Anda memperbaikinya?',why:'Menguji apakah Anda mengevaluasi hasil kerja sendiri.'},
+  {q:'Apa konsekuensinya bila laporan terlambat atau salah?',why:'Menguji kesadaran Anda atas risiko kepatuhan, bukan sekadar risiko administratif.'},
+  {q:'Bukti apa yang menunjukkan laporan itu Anda yang susun dan sampaikan?',why:'Menguji keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya menangani laporan posisi likuiditas kas harian dan proyeksi kebutuhan kas bulanan untuk seluruh jaringan wilayah, sejak 2023.'],
+  ['PERAN','Peran saya penyusun sekaligus pemeriksa pertama; persetujuan akhir ada pada Pemimpin Bidang Operasional.'],
+  ['TINDAKAN','Setiap pagi saya tarik posisi kas seluruh outlet pada cut-off yang sama, saya cocokkan tiga arah — fisik, sistem kas, dan buku besar — baru saya susun laporannya dan saya ajukan untuk persetujuan sebelum tenggat.'],
+  ['DASAR','Dasarnya ketentuan Bank Indonesia mengenai uang rupiah dan layanan kas bagi bank, serta SOP pelaporan kas internal kami.'],
+  ['RISIKO','Risiko utamanya salah saji dan keterlambatan, yang berujung pada teguran maupun sanksi administratif, dan yang lebih jauh membuat perencanaan kas Bank Indonesia ikut meleset.'],
+  ['KONTROL','Saya memakai kalender pelaporan dengan pengingat H-1, prinsip penyusun–pemeriksa–penyetuju, serta aturan bahwa laporan tidak dikunci sebelum seluruh selisih rekonsiliasi tuntas atau tercatat dalam berita acara.'],
+  ['HASIL','Selama dua tahun terakhir tidak ada keterlambatan, dan deviasi proyeksi bulanan turun dari kisaran dua belas persen menjadi di bawah lima persen setelah saya perbaiki asumsi musiman.'],
+  ['BUKTI','Buktinya arsip laporan beserta bukti kirim dan tanda terima, kertas kerja rekonsiliasi yang saya paraf, serta analisis varians proyeksi terhadap realisasi.']]},
+
+put3:{open:'Ceritakan bagaimana Anda menjalankan supervisi pengelolaan kas di unit kerja Anda.',
+ probes:[
+  {q:'Bagaimana Anda menentukan objek dan frekuensi supervisi? Apakah sama untuk semua outlet?',why:'Menguji apakah supervisi Anda berbasis risiko atau sekadar rutinitas.'},
+  {q:'Temuan apa yang paling sering muncul, dan apa akar masalahnya?',why:'Menguji kedalaman analisis, bukan sekadar kemampuan mencatat temuan.'},
+  {q:'Apa yang Anda lakukan ketika menemukan indikasi fraud, bukan sekadar kelalaian?',why:'Menguji sikap dan pemahaman jalur eskalasi.'},
+  {q:'Bagaimana Anda memastikan temuan benar-benar selesai, bukan hanya dijanjikan?',why:'Menguji disiplin tindak lanjut dan pembuktian penutupan temuan.'},
+  {q:'Bukti apa yang menunjukkan supervisi itu Anda lakukan sendiri?',why:'Menguji keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya menyupervisi kas pada satu kantor wilayah dengan dua belas outlet, mencakup layanan kas, khazanah, pengangkutan uang, dan pengisian ATM.'],
+  ['PERAN','Saya penyelia operasional yang menandatangani kertas kerja supervisi dan mengusulkan tindak lanjut kepada Pemimpin Kantor Wilayah.'],
+  ['TINDAKAN','Saya susun jadwal supervisi berbasis risiko — outlet dengan riwayat selisih mendapat uji petik dua kali lebih sering — lalu saya jalankan cash opname terjadwal, satu opname mendadak per triwulan, dan uji petik hasil sortasi uang.'],
+  ['DASAR','Dasarnya SOP kas dan khazanah internal, ketentuan Bank Indonesia mengenai uang layak edar dan penyedia jasa pengolahan uang, serta kerangka penerapan strategi anti-fraud.'],
+  ['RISIKO','Risiko yang saya kejar: selisih kas berulang, akses khazanah di luar kewenangan, uang palsu lolos sortasi, dan kolusi dengan vendor pengangkut.'],
+  ['KONTROL','Kontrolnya dual control kunci dan kombinasi, rekonsiliasi log akses terhadap jadwal kerja, cash opname mendadak, uji petik hasil sortasi, dan evaluasi vendor berkala.'],
+  ['HASIL','Satu temuan yang saya angkat mengungkap pola selisih kecil berulang di satu outlet; setelah rotasi petugas dan perbaikan prosedur serah terima, selisih tidak berulang selama sembilan bulan berikutnya.'],
+  ['BUKTI','Buktinya kertas kerja supervisi bertanda tangan saya, berita acara cash opname, register temuan dengan status tindak lanjut, dan laporan supervisi triwulanan.']]},
+
+ptd1:{open:'Ceritakan pengalaman Anda menyusun atau mengkinikan kebijakan operasional dan pengelolaan risiko untuk pemrosesan transfer kredit dan transfer debit.',
+ probes:[
+  {q:'Apa yang Anda bedakan dalam kebijakan antara transfer kredit dan transfer debit?',why:'Menguji pemahaman konseptual, bukan hafalan nama kanal.'},
+  {q:'Apa dasar ketentuan yang Anda pakai, dan bagian mana yang paling memengaruhi rancangan Anda?',why:'Menguji kemampuan menghubungkan ketentuan dengan keputusan desain.'},
+  {q:'Risiko mana yang menurut Anda paling besar, dan kontrol apa yang Anda pasang?',why:'Menguji prioritas risiko dan kesetaraan kontrolnya.'},
+  {q:'Bagaimana penanganan transaksi yang salah kredit menurut kebijakan Anda?',why:'Menguji penguasaan prosedur pemulihan dan batas kewenangan.'},
+  {q:'Bagaimana Anda mengevaluasi bahwa kebijakan itu berjalan, dan bukti apa yang Anda punya?',why:'Menguji siklus evaluasi dan keaslian bukti.'}],
+ model:[
+  ['KASUS','Pada 2024 kami harus mengkinikan kebijakan pemrosesan transfer setelah volume transaksi seketika meningkat tajam dan muncul beberapa kasus penipuan rekayasa sosial.'],
+  ['PERAN','Saya penyusun utama rancangan kebijakan di unit operasional pembayaran, yang kemudian dibahas bersama manajemen risiko dan kepatuhan sebelum ditetapkan komite.'],
+  ['TINDAKAN','Saya petakan seluruh kanal beserta batas waktu operasionalnya, saya identifikasi risiko per kanal, lalu saya rancang perubahan pada limit, prinsip empat mata untuk nominal besar, dan prosedur penelusuran serta pengembalian dana.'],
+  ['DASAR','Dasarnya Undang-Undang Transfer Dana, ketentuan Bank Indonesia mengenai penyelenggaraan sistem pembayaran dan infrastrukturnya, ketentuan APU-PPT, serta ketentuan perlindungan konsumen untuk batas waktu penanganan pengaduan.'],
+  ['RISIKO','Risiko terbesarnya bukan kegagalan sistem, melainkan salah kredit dan penipuan rekayasa sosial pada kanal seketika, karena dananya sulit ditarik kembali.'],
+  ['KONTROL','Saya terapkan validasi nama terhadap nomor rekening sebelum eksekusi, jeda dan batas nominal untuk penerima baru, pemantauan pola transaksi, prinsip empat mata di atas ambang tertentu, serta rekonsiliasi harian.'],
+  ['HASIL','Setelah tiga bulan penerapan, keluhan salah kredit turun sekitar sepertiga dan tidak ada lagi transaksi yang melewati batas waktu setelmen.'],
+  ['BUKTI','Buktinya dokumen kebijakan dengan riwayat versi, matriks limit dan kewenangan, notulen komite penetapan, materi sosialisasi, serta laporan indikator risiko bulanan.']]},
+
+ptd2:{open:'Ceritakan bagaimana bank Anda mengatur dan menatausahakan transaksi cek dan bilyet giro, serta peran Anda di dalamnya.',
+ probes:[
+  {q:'Syarat formal apa saja yang Anda periksa sebelum memproses sebuah bilyet giro?',why:'Menguji penguasaan teknis paling dasar pada unit ini.'},
+  {q:'Apa yang Anda lakukan ketika menemukan ketidaksesuaian pada warkat?',why:'Menguji prosedur penolakan dan kehati-hatian, termasuk risiko salah tolak.'},
+  {q:'Kapan seorang nasabah masuk daftar hitam nasional, dan siapa yang memutuskan?',why:'Menguji pemahaman kriteria dan jalur kewenangan.'},
+  {q:'Risiko apa yang paling Anda khawatirkan pada pemrosesan warkat?',why:'Menguji kesadaran risiko, khususnya pemalsuan dan sengketa hukum.'},
+  {q:'Bukti apa yang menunjukkan Anda yang menyusun atau mengkinikan kebijakannya?',why:'Menguji keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya menangani kebijakan dan penatausahaan warkat pada unit operasional kliring, termasuk pengkinian prosedur setelah kami menemukan beberapa kasus penolakan dengan alasan yang keliru.'],
+  ['PERAN','Peran saya menyusun pengkinian SOP dan menjadi verifikator berjenjang untuk penolakan warkat bernilai besar.'],
+  ['TINDAKAN','Saya susun ulang checklist syarat formal, saya tetapkan verifikasi dua lapis sebelum warkat ditolak, dan saya perbaiki register penatausahaan buku cek dan bilyet giro agar setiap seri warkat terlacak sampai ke nasabahnya.'],
+  ['DASAR','Dasarnya ketentuan Bank Indonesia mengenai bilyet giro, pengaturan cek dalam Kitab Undang-Undang Hukum Dagang, ketentuan daftar hitam nasional, dan ketentuan penyelenggaraan kliring.'],
+  ['RISIKO','Risiko utamanya pemalsuan warkat, penarikan warkat kosong, dan salah tolak yang berpotensi menjadi sengketa hukum dengan nasabah.'],
+  ['KONTROL','Kontrolnya pemeriksaan unsur pengaman dan spesimen tanda tangan, verifikasi ganda untuk nominal besar, register dan pemblokiran seri warkat hilang, monitoring saldo penarik, serta rekonsiliasi data penolakan terhadap data yang dilaporkan.'],
+  ['HASIL','Dalam satu tahun berikutnya tidak ada lagi kasus salah tolak, dan pelaporan daftar hitam nasional seluruhnya tepat waktu.'],
+  ['BUKTI','Buktinya dokumen SOP hasil pengkinian, register penatausahaan warkat, arsip surat keterangan penolakan yang saya verifikasi, dan laporan penolakan berkala.']]},
+
+ptd4:{open:'Ceritakan pengalaman Anda menyusun kebijakan atau rencana kerja operasional untuk layanan sistem pembayaran ritel, termasuk penanganan kondisi tidak normal.',
+ probes:[
+  {q:'Bagaimana Anda mendefinisikan kondisi tidak normal dan kondisi darurat? Siapa yang berwenang menyatakannya?',why:'Menguji ketegasan kriteria dan tata kelola pengambilan keputusan.'},
+  {q:'Layanan mana yang Anda tetapkan kritikal, dan atas dasar analisis apa?',why:'Menguji penggunaan analisis dampak bisnis, bukan intuisi.'},
+  {q:'Ceritakan satu insiden nyata dan keputusan yang Anda ambil saat itu.',why:'Menguji pengalaman lapangan dan keberanian mengambil keputusan.'},
+  {q:'Bagaimana rencana kesinambungan usaha Anda diuji, dan apa temuannya?',why:'Menguji apakah rencana itu hidup atau hanya dokumen.'},
+  {q:'Bukti apa yang dapat Anda tunjukkan?',why:'Menguji keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya menyusun rencana kerja operasional layanan ritel untuk periode puncak akhir tahun, setelah tahun sebelumnya kanal kami sempat melambat saat volume transaksi melonjak.'],
+  ['PERAN','Saya koordinator perencanaan operasional, bertanggung jawab menyusun rencana kerja dan mengusulkan kriteria status operasional kepada komite.'],
+  ['TINDAKAN','Saya jalankan analisis dampak bisnis untuk menetapkan layanan kritikal beserta target waktu pemulihannya, saya susun kriteria terukur untuk status normal, tidak normal, dan darurat, lalu saya siapkan jadwal piket, kapasitas sistem, dan prosedur pemrosesan alternatif.'],
+  ['DASAR','Dasarnya ketentuan Bank Indonesia mengenai penyelenggaraan sistem pembayaran, ketentuan Otoritas Jasa Keuangan mengenai penyelenggaraan teknologi informasi dan perlindungan konsumen, serta kebijakan kesinambungan usaha internal.'],
+  ['RISIKO','Risiko utamanya kapasitas tidak memadai pada jam sibuk, ketergantungan pada satu penyelenggara switching, dan lonjakan keluhan yang tidak tertangani.'],
+  ['KONTROL','Kontrolnya perencanaan kapasitas dengan uji beban sebelum periode puncak, pusat pemulihan bencana yang diuji, pemantauan sepanjang waktu, perjanjian tingkat layanan dengan vendor, serta penambahan kapasitas kanal pengaduan.'],
+  ['HASIL','Pada periode puncak berikutnya ketersediaan layanan terjaga di atas target dan tidak ada insiden berdurasi panjang; waktu pemulihan satu gangguan tercatat dua puluh menit, di bawah target satu jam.'],
+  ['BUKTI','Buktinya dokumen rencana kerja operasional, hasil analisis dampak bisnis, laporan uji kesinambungan usaha, dan kajian pascainsiden.']]},
+
+stf1:{open:'Ceritakan bagaimana Anda memvalidasi dan memproses sebuah transaksi trade finance dari awal sampai pembayaran.',
+ probes:[
+  {q:'Apa yang Anda periksa sebelum instrumen diterbitkan atau diteruskan?',why:'Menguji urutan kontrol sebelum bank terikat kewajiban.'},
+  {q:'Ketidaksesuaian dokumen seperti apa yang paling sering Anda temukan, dan bagaimana Anda menanganinya?',why:'Menguji pengalaman pemeriksaan dokumen yang sesungguhnya.'},
+  {q:'Apa konsekuensinya bila pemberitahuan ketidaksesuaian terlambat atau tidak lengkap?',why:'Menguji pemahaman atas akibat hukum kelalaian prosedural.'},
+  {q:'Bagaimana Anda memastikan transaksi tidak melanggar ketentuan sanksi atau digunakan untuk pencucian uang?',why:'Menguji sisi kepatuhan yang melekat pada trade finance.'},
+  {q:'Ceritakan satu sengketa yang Anda selesaikan dan bukti penyelesaiannya.',why:'Menguji kemampuan penyelesaian masalah dan keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya menangani pemeriksaan dokumen dan penyelesaian pembayaran letter of credit impor, termasuk satu kasus ketika dokumen pengangkutan tiba dengan beberapa ketidaksesuaian menjelang batas waktu pemeriksaan.'],
+  ['PERAN','Saya pemeriksa dokumen sekaligus pemberi rekomendasi keputusan kepada penyelia; keputusan akhir bayar atau tolak ada pada pejabat berwenang.'],
+  ['TINDAKAN','Saya periksa dokumen terhadap seluruh syarat instrumen dengan checklist, saya catat setiap ketidaksesuaian, saya konsultasikan yang meragukan kepada spesialis, lalu saya siapkan pemberitahuan ketidaksesuaian yang memuat seluruh temuan sekaligus beserta status dokumen.'],
+  ['DASAR','Dasarnya ketentuan seragam Kamar Dagang Internasional untuk letter of credit beserta praktik perbankan internasional yang menyertainya, ditambah ketentuan APU-PPT dan kebijakan kepatuhan internal.'],
+  ['RISIKO','Risikonya ada dua sisi: menerima dokumen yang tidak sesuai sehingga bank menanggung kerugian, dan terlambat memberitahukan ketidaksesuaian sehingga bank kehilangan haknya untuk menolak.'],
+  ['KONTROL','Kontrolnya pemeriksaan berlapis oleh dua petugas, sistem pengingat sejak dokumen diterima, aturan pemberitahuan sekali dan lengkap, serta penapisan sanksi atas seluruh pihak dan sarana angkut.'],
+  ['HASIL','Pada kasus itu pemberitahuan tersampaikan dalam batas waktu, pemohon memilih menerima ketidaksesuaian, dan pembayaran diselesaikan tanpa klaim maupun kerugian bagi bank.'],
+  ['BUKTI','Buktinya berkas letter of credit lengkap, checklist pemeriksaan bertanda tangan saya, arsip pemberitahuan ketidaksesuaian, dan korespondensi antarbank.']]},
+
+stf2:{open:'Ceritakan bagaimana Anda melakukan supervisi atas pemrosesan transaksi transfer di unit Anda.',
+ probes:[
+  {q:'Bagaimana Anda menentukan transaksi mana yang disupervisi dari populasi yang besar?',why:'Menguji metode sampling berbasis risiko.'},
+  {q:'Temuan paling signifikan apa yang pernah Anda dapatkan, dan apa akar masalahnya?',why:'Menguji kedalaman analisis dan keberanian mengangkat temuan.'},
+  {q:'Bagaimana Anda membedakan kesalahan proses dengan indikasi fraud?',why:'Menguji ketajaman penilaian dan sikap.'},
+  {q:'Bagaimana Anda mengevaluasi bahwa mitigasi yang diterapkan benar-benar efektif?',why:'Menguji penutupan siklus, bukan sekadar pelaporan.'},
+  {q:'Apa yang Anda lakukan ketika temuan yang sama muncul kembali?',why:'Menguji pemahaman atas temuan berulang dan perbaikan akar masalah.'}],
+ model:[
+  ['KASUS','Saya melakukan supervisi bulanan atas pemrosesan transfer kredit dan debit di unit operasional, dengan populasi puluhan ribu transaksi per bulan.'],
+  ['PERAN','Saya penyelia supervisi yang menyusun rencana, menandatangani kertas kerja, dan melaporkan hasilnya ke komite operasional.'],
+  ['TINDAKAN','Saya tetapkan sampel berbasis risiko — transaksi bernilai besar, transaksi di luar jam normal, penerima baru, dan transaksi yang muncul di laporan pengecualian — lalu saya uji kepatuhannya terhadap kebijakan dan saya telusuri penyebab setiap penyimpangan.'],
+  ['DASAR','Dasarnya Undang-Undang Transfer Dana, kebijakan internal transfer, ketentuan APU-PPT, dan kerangka manajemen risiko bank.'],
+  ['RISIKO','Risiko yang saya kejar: transaksi mencurigakan yang lolos pemantauan, pelanggaran limit dan kewenangan, serta rekening sementara yang menggantung lama.'],
+  ['KONTROL','Kontrolnya sampling berbasis risiko, pemantauan umur saldo rekening sementara dengan eskalasi bertingkat, rekonsiliasi kewenangan sistem terhadap matriks jabatan, dan uji ulang setelah perbaikan.'],
+  ['HASIL','Temuan paling signifikan adalah sekelompok transaksi yang diproses melebihi kewenangan karena parameter sistem tidak diperbarui setelah mutasi pegawai; setelah saya angkat, prosedur pencabutan akses saat mutasi diubah dan temuan itu tidak berulang.'],
+  ['BUKTI','Buktinya kertas kerja supervisi, register temuan beserta status, analisis akar masalah, bukti penutupan temuan, dan laporan ke komite.']]},
+
+stf3:{open:'Ceritakan bagaimana operasional pembayaran transaksi tresuri dikelola di tempat Anda dan apa peran Anda di dalamnya.',
+ probes:[
+  {q:'Bagaimana pemisahan tugas diterapkan, dan mengapa itu penting di tresuri?',why:'Menguji pemahaman atas pengendalian paling mendasar di tresuri.'},
+  {q:'Bagaimana Anda memastikan instruksi setelmen tidak disalahgunakan atau diubah tanpa hak?',why:'Menguji kesadaran atas titik rawan fraud yang klasik.'},
+  {q:'Apa yang Anda lakukan ketika konfirmasi tidak cocok menjelang batas waktu pembayaran?',why:'Menguji keputusan di bawah tekanan waktu.'},
+  {q:'Bagaimana rencana kesinambungan usaha tresuri Anda disiapkan dan diuji?',why:'Menguji kesiapan kondisi tidak normal dan darurat.'},
+  {q:'Kejadian risiko operasional apa yang pernah Anda tangani, dan apa buktinya?',why:'Menguji pengalaman nyata dan keaslian bukti.'}],
+ model:[
+  ['KASUS','Saya mengelola penyelesaian pembayaran transaksi valuta asing dan pasar uang, termasuk satu kejadian ketika pihak lawan mengirimkan perubahan instruksi setelmen melalui surel pada hari setelmen.'],
+  ['PERAN','Saya penyelia back office tresuri, berwenang menahan pembayaran dan menaikkan masalah ke komite bila kondisi tidak terpenuhi.'],
+  ['TINDAKAN','Saya tahan pembayaran, saya verifikasi permintaan perubahan melalui kanal terpisah ke nomor kontak yang tersimpan di basis data kami, ternyata pihak lawan tidak pernah mengirim permintaan itu, lalu saya laporkan sebagai upaya penipuan dan pembayaran tetap diteruskan ke instruksi setelmen yang sah.'],
+  ['DASAR','Dasarnya kebijakan operasional tresuri internal, kode etik pasar, serta kewajiban sertifikasi tresuri dan penerapan kode etik yang ditetapkan Bank Indonesia.'],
+  ['RISIKO','Risiko utamanya salah bayar akibat instruksi setelmen palsu, risiko setelmen lintas zona waktu, dan kolusi antara pelaksana transaksi dengan penyelesai.'],
+  ['KONTROL','Kontrolnya basis data instruksi setelmen terkendali dengan persetujuan ganda atas setiap perubahan, verifikasi melalui kanal terpisah, pemisahan tegas front, middle, dan back office, prinsip empat mata pada pelepasan pesan pembayaran, serta rekonsiliasi nostro harian.'],
+  ['HASIL','Pembayaran senilai beberapa juta dolar tidak salah alamat, kejadian itu menjadi dasar kami menutup jalur permintaan perubahan melalui surel sama sekali, dan prosedur verifikasi kanal terpisah dibakukan.'],
+  ['BUKTI','Buktinya laporan kejadian risiko operasional yang saya susun, berita acara verifikasi, rekaman korespondensi, dan revisi prosedur yang terbit setelahnya.']]}
+};
+
+/* Rubrik evaluasi */
+const RUBRIC=[
+ ['Kasus',['saat itu','ketika','pada tahun','pada periode','periode','kasus','kejadian','waktu itu','pernah','di cabang','di unit','di kantor','saya menangani']],
+ ['Peran pribadi',['peran saya','saya sebagai','tanggung jawab saya','saya bertugas','posisi saya','saya ditunjuk','kewenangan saya','saya penyusun','saya penyelia']],
+ ['Tindakan',['saya lakukan','saya melakukan','saya susun','saya periksa','saya verifikasi','saya tetapkan','saya usulkan','langkah pertama','kemudian saya','setelah itu saya','saya analisis','saya koordinasi','saya tarik data']],
+ ['Dasar ketentuan',['sop','kebijakan','ketentuan','pbi','pojk','peraturan','undang-undang','bank indonesia','otoritas jasa keuangan','surat edaran','ucp','pedoman','juklak','memo']],
+ ['Risiko',['risiko','potensi kerugian','eksposur','ancaman','dampaknya','rawan','berpotensi']],
+ ['Kontrol',['kontrol','pengendalian','mitigasi','dual control','empat mata','maker','checker','limit','rekonsiliasi','verifikasi','monitoring','pemantauan','uji petik','pemisahan','eskalasi','checklist']],
+ ['Hasil terukur',['hasilnya','hasil','berhasil','menurun','turun dari','meningkat','tercapai','tidak ada temuan','tidak berulang','lebih cepat','efisien','sebelumnya','menjadi']],
+ ['Bukti',['bukti','dokumen','laporan','berita acara','notulen','register','kertas kerja','arsip','tanda terima','memo','surat keputusan','checklist']]
+];
+const RUBRIC_TIP={
+ 'Kasus':'Buka dengan waktu dan tempat yang konkret: "Pada triwulan kedua 2025, di unit ...".',
+ 'Peran pribadi':'Sebut jabatan dan kewenangan Anda saat itu: "Peran saya ... dengan kewenangan ...".',
+ 'Tindakan':'Urutkan maksimal empat langkah dengan kata kerja orang pertama: saya tarik, saya susun, saya ajukan.',
+ 'Dasar ketentuan':'Sebut SOP internal lebih dulu, baru ketentuan otoritas. Aman menyebut nama ketentuan tanpa nomor.',
+ 'Risiko':'Sebut risiko beserta dampaknya, bukan hanya namanya: "risiko ... karena dampaknya ...".',
+ 'Kontrol':'Pasangkan setiap risiko dengan satu kontrol. Asesor mencari kesetaraan, bukan daftar panjang.',
+ 'Hasil terukur':'Masukkan angka pembanding: dari berapa menjadi berapa, dalam berapa lama.',
+ 'Bukti':'Sebut nama dokumen, periodenya, dan posisi Anda di dalamnya.'
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY='bekalAsesiSP.v1';
+const DEF={read:[],ev:[],done:[],chk:{}};
+let S=Object.assign({},DEF);
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign({},DEF,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function $(id){return document.getElementById(id);}
+function briefOf(u){return u.alias?UNITS.find(x=>x.id===u.alias):u;}
+function scOf(id){const u=UNITS.find(x=>x.id===id);return SC[u&&u.alias?u.alias:id];}
+/* Di layar sempit tabel ditumpuk jadi kartu; tiap sel butuh label kolomnya. */
+function labelTables(root){
+ (root||document).querySelectorAll('.tbl table').forEach(t=>{
+  const heads=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  if(!heads.length)return;
+  t.querySelectorAll('tbody tr').forEach(tr=>{
+   [...tr.children].forEach((cell,i)=>{
+    if(heads[i])cell.setAttribute('data-label',heads[i]);else cell.removeAttribute('data-label');
+   });
+  });
  });
 }
-function addEvidence(){
- const x={name:evName.value,kuk:evKuk.value,role:evRole.value,note:evNote.value};
- if(!x.name||!x.kuk||!x.role){alert('Isi minimal Nama Bukti, KUK dan Peran pribadi.');return}
- evidence.push(x);localStorage.setItem('evidenceSP',JSON.stringify(evidence));renderEvidence();
- ['evName','evKuk','evRole','evNote'].forEach(id=>document.getElementById(id).value='');
+function setNav(open){
+ $('rail').classList.toggle('open',open);
+ $('scrim').classList.toggle('on',open);
+ document.body.classList.toggle('navopen',open);
 }
-function renderEvidence(){
- evTable.innerHTML=evidence.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.kuk)}</td><td>${esc(x.role)}</td><td>${esc(x.note)}</td><td><button class="btn btn-secondary" onclick="delEvidence(${i})">Hapus</button></td></tr>`).join('')||'<tr><td colspan="5">Belum ada bukti yang ditambahkan.</td></tr>';
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+const IC={
+ beranda:'M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
+ peta:'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13M15 7v13',
+ materi:'M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2zM8 7h8M8 11h6',
+ regulasi:'M12 4v16M5 8h14M7 8l-3 6a3 3 0 0 0 6 0zM17 8l-3 6a3 3 0 0 0 6 0z',
+ bukti:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+ teknik:'M21 12a8 8 0 1 1-3.2-6.4M21 5v5h-5',
+ roleplay:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3',
+ kesiapan:'M9 11l2.5 2.5L16 9M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z'
+};
+const NAV=[
+ ['Persiapan',[['beranda','Beranda'],['peta','Peta Kompetensi']]],
+ ['Pendalaman',[['materi','Materi Teknis'],['regulasi','Regulasi &amp; Istilah']]],
+ ['Pembuktian',[['bukti','Bukti Portofolio'],['teknik','Teknik Menjawab']]],
+ ['Latihan',[['roleplay','Role Play Asesor'],['kesiapan','Checklist Kesiapan']]]
+];
+const EYEBROW={};
+function buildNav(){
+ let html='';
+ NAV.forEach(([g,items])=>{
+  html+=`<p class="navgroup">${g}</p>`;
+  items.forEach(([id,label])=>{
+   EYEBROW[id]=g;
+   html+=`<button class="navbtn" data-page="${id}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[id]}"/></svg><span>${label}</span></button>`;
+  });
+ });
+ $('nav').innerHTML=html;
+ $('nav').querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 }
-function delEvidence(i){evidence.splice(i,1);localStorage.setItem('evidenceSP',JSON.stringify(evidence));renderEvidence()}
-function clearEvidence(){['evName','evKuk','evRole','evNote'].forEach(id=>document.getElementById(id).value='')}
-function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function evaluateAnswer(){
- const a=document.getElementById('answer').value.trim();
- if(a.length<30){feedback.innerHTML='<div class="flash">Jawaban masih terlalu singkat. Berikan contoh nyata dan kontribusi pribadi Anda.</div>';return}
- const lower=a.toLowerCase();
- const keys=[['Situation',['saat','ketika','periode','kasus']],['Task',['tanggung jawab','bertanggung','tugas','peran']],['Action',['saya melakukan','saya melakukan','langkah','memeriksa','menyusun','monitoring']],['Result',['hasil','selesai','meningkat','tercapai','ditemukan']],['Risk',['risiko','risk']],['Control',['kontrol','pengendalian','mitigasi']],['Evidence',['bukti','dokumen','surat','laporan','notulen']]];
- let found=0;
- const rows=keys.map(k=>{const ok=k[1].some(w=>lower.includes(w));if(ok)found++;return `<tr><td>${k[0]}</td><td>${ok?5:2}</td><td>${ok?'Terlihat dalam jawaban':'Perlu diperjelas dengan contoh konkret'}</td></tr>`}).join('');
- let total=found*5+(7-found)*2;
- total=Math.min(50,Math.round(total*50/49));
- totalScore.textContent=total+' / 50';
- classification.textContent=total>=40?'🟢 KUAT':total>=30?'🟡 PERLU DIPERDALAM':'🔴 BELUM MEMBUKTIKAN KOMPETENSI';
- scoreTable.innerHTML=rows+`<tr><th>Total</th><th>${total}</th><th>${total>=40?'Jawaban cukup kuat, tetap siapkan bukti dan probing lanjutan.':'Perkuat STAR + Risk + Control + Evidence.'}</th></tr>`;
- feedback.innerHTML=`<div class="card"><h3>Feedback Coach</h3><p>Jawaban Anda terdeteksi memiliki <b>${found}/7</b> unsur pembuktian utama.</p><p><b>Langkah berikutnya:</b> asesor kemungkinan akan menggali kontribusi pribadi, dasar tindakan, risiko, kontrol dan bukti.</p><button class="btn btn-primary" onclick="showPage('scoring')">Lihat Scorecard</button></div>`;
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>{p.hidden=(p.id!=='p-'+id);});
+ document.querySelectorAll('.navbtn').forEach(b=>{
+  const on=b.dataset.page===id;
+  if(on){b.setAttribute('aria-current','page');}else{b.removeAttribute('aria-current');}
+  if(on)$('pageTitle').textContent=b.querySelector('span').textContent;
+ });
+ $('pageEyebrow').textContent=EYEBROW[id]||'';
+ setNav(false);
+ window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
+ if(id==='beranda')renderBeranda();
+ if(id==='bukti')renderEv();
+ if(id==='kesiapan')renderChecks();
 }
-function renderChecklist(){
- const items=['Apa unit kompetensi yang saya ikuti?','Apa elemen dan KUK pentingnya?','Apa pekerjaan saya yang relevan?','Apa kontribusi pribadi saya?','Apa bukti portofolio saya?','Apa regulasi/SOP yang menjadi dasar?','Apa risiko pekerjaan saya?','Apa kontrol yang saya lakukan?','Apa contoh kasus nyata yang pernah saya tangani?','Apa keputusan yang pernah saya ambil?','Apa hasil pekerjaan saya?','Apa improvement yang saya lakukan?','Bagaimana membuktikan pekerjaan benar-benar saya lakukan?','Bagaimana menjawab “mengapa?”','Bagaimana menjawab “bagaimana jika?”','Bagaimana menghadapi probing asesor?'];
- checklistBox.innerHTML=items.map((x,i)=>`<label class="check"><input type="checkbox" onchange="saveCheck(${i},this.checked)"> <span>${x}</span></label>`).join('');
- const saved=JSON.parse(localStorage.getItem('checkSP')||'[]');document.querySelectorAll('#checklistBox input').forEach((x,i)=>x.checked=!!saved[i]);
+
+/* ============================================================
+   BERANDA
+   ============================================================ */
+function pct(a,b){return b?Math.round(a/b*100):0;}
+function coveredUnits(){const set=new Set();S.ev.forEach(e=>set.add(e.unit));return set;}
+function checkTotals(){let t=0,c=0;CHECKS.forEach(([g,items])=>items.forEach((_,i)=>{t++;if(S.chk[g+'|'+i])c++;}));return[c,t];}
+function metrics(){
+ const nU=UNITS.length, nS=Object.keys(SC).length;
+ const [cc,ct]=checkTotals();
+ const m=[
+  ['Materi teknis dibaca',S.read.length,nU,.25],
+  ['Unit yang sudah punya bukti',coveredUnits().size,nU,.30],
+  ['Role play diselesaikan',S.done.length,nS,.25],
+  ['Checklist kesiapan',cc,ct,.20]];
+ const total=Math.round(m.reduce((a,x)=>a+pct(x[1],x[2])*x[3],0));
+ return{m,total};
 }
-function saveCheck(i,v){const a=JSON.parse(localStorage.getItem('checkSP')||'[]');a[i]=v;localStorage.setItem('checkSP',JSON.stringify(a))}
-renderUnits('all');renderEvidence();renderChecklist();
+function renderBeranda(){
+ $('schemeChips').innerHTML=SCHEMES.map(s=>`<span class="chip gold">${s.k} &middot; ${esc(s.short)}</span>`).join('')
+  +`<span class="chip">${UNITS.length} unit &middot; ${new Set(UNITS.map(u=>u.code)).size} kode berbeda</span>`;
+ $('schemeCards').innerHTML=SCHEMES.map(s=>{
+  const us=UNITS.filter(u=>u.g===s.k);
+  return `<div class="panel"><div class="row" style="justify-content:space-between"><span class="chip gold">${s.k}</span><span class="chip">${us.length} unit</span></div>
+  <h4 style="font-size:16px;margin:11px 0 7px">${esc(s.name)}</h4>
+  <p style="font-size:13px;color:var(--ink-2)">${esc(s.focus)}</p>
+  <div class="rule"></div><span class="mono" style="font-size:11px;color:var(--ink-3)">${esc(s.code)}</span></div>`;
+ }).join('');
+ const {m,total}=metrics();
+ $('readyBig').innerHTML=total+'<small>%</small>';
+ $('readyList').innerHTML=m.map(([l,a,b])=>`<div class="mrow"><span>${l}</span><b>${a}/${b}</b><div class="meter"><i style="width:${pct(a,b)}%"></i></div></div>`).join('');
+ const v=total>=75?['Siap diuji','good']:total>=50?['Hampir siap','gold']:total>=25?['Sedang berjalan','warn']:['Baru mulai',''];
+ $('readyVerdict').textContent=v[0];
+ const chip=$('readyChip');chip.className='chip '+v[1];chip.textContent='Kesiapan '+total+'%';
+}
+
+/* ============================================================
+   PETA KOMPETENSI
+   ============================================================ */
+let unitFilter='all';
+function renderTabs(){
+ const tabs=[['all','Semua']].concat(SCHEMES.map(s=>[s.k,s.k+' — '+s.short]));
+ $('unitTabs').innerHTML=tabs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===unitFilter}">${esc(l)}</button>`).join('');
+ $('unitTabs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{unitFilter=b.dataset.f;renderTabs();renderUnits();}));
+}
+function renderUnits(){
+ const list=UNITS.filter(u=>unitFilter==='all'||u.g===unitFilter);
+ $('unitList').innerHTML=list.map(u=>{
+  const b=briefOf(u);
+  return `<div class="unit">
+   <div class="uh"><span class="chip gold">${u.g}</span><span class="chip mono">${esc(u.code)}</span>${u.shared?'<span class="chip warn">unit bersama</span>':''}</div>
+   <h4>${esc(u.title)}</h4>
+   ${u.shared?`<p style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px">${esc(u.shared)}</p>`:''}
+   ${u.el.map(e=>`<div class="kuk"><em>${esc(e.n)}</em><span>${esc(e.t)}</span></div>`).join('')}
+   <div class="row" style="margin-top:12px">
+     <button class="btn btn-s btn-sm" data-goto-materi="${u.id}">Buka materi teknis</button>
+     <button class="btn btn-g btn-sm" data-goto-rp="${u.id}">Latih role play</button>
+   </div></div>`;
+ }).join('')||'<div class="empty">Tidak ada unit pada filter ini.</div>';
+ $('unitList').querySelectorAll('[data-goto-materi]').forEach(b=>b.addEventListener('click',()=>{$('materiSel').value=b.dataset.gotoMateri;go('materi');renderMateri();}));
+ $('unitList').querySelectorAll('[data-goto-rp]').forEach(b=>b.addEventListener('click',()=>{const u=UNITS.find(x=>x.id===b.dataset.gotoRp);$('rpSel').value=u.alias||u.id;go('roleplay');startRP();}));
+}
+
+/* ============================================================
+   MATERI TEKNIS
+   ============================================================ */
+function unitOptions(){return UNITS.map(u=>`<option value="${u.id}">${u.g} &middot; ${esc(u.title)}</option>`).join('');}
+function renderMateri(){
+ const u=UNITS.find(x=>x.id===$('materiSel').value)||UNITS[0];
+ const b=briefOf(u);
+ if(!S.read.includes(b.id)){S.read.push(b.id);save();}
+ const gloss=Object.fromEntries(GLOSS.map(g=>[g[0].toLowerCase(),g[1]]));
+ $('materiBody').innerHTML=`
+ <div class="unit" style="margin-bottom:20px">
+   <div class="uh"><span class="chip gold">${u.g}</span><span class="chip mono">${esc(u.code)}</span>${u.shared?'<span class="chip warn">unit bersama</span>':''}</div>
+   <h4>${esc(u.title)}</h4>
+   ${u.shared?`<p style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px">${esc(u.shared)}</p>`:''}
+   ${u.el.map(e=>`<div class="kuk"><em>${esc(e.n)}</em><span>${esc(e.t)}</span></div>`).join('')}
+ </div>
+
+ <div class="sec" style="margin-top:0"><div class="sec-h"><h3>Ruang lingkup</h3></div>
+  <div class="panel"><p style="color:var(--ink-2);font-size:14px">${esc(b.scope)}</p></div></div>
+
+ <div class="sec"><div class="sec-h"><h3>Alur proses</h3><span class="note">Urutan ini yang biasa ditelusuri asesor</span></div>
+  <div class="panel"><ol class="steps">${b.process.map(p=>`<li><div><b>${esc(p[0])}.</b> ${esc(p[1])}</div></li>`).join('')}</ol></div></div>
+
+ <div class="sec"><div class="sec-h"><h3>Dasar ketentuan</h3><span class="note">Sebut nama ketentuannya; nomor hanya bila Anda yakin</span></div>
+  <div class="panel"><ul class="bul">${b.regs.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div></div>
+
+ <div class="sec"><div class="sec-h"><h3>Risiko dan kontrolnya</h3><span class="note">Setiap risiko dipasangkan dengan kontrol yang setara</span></div>
+  <div class="tbl"><table><thead><tr><th style="min-width:230px">Risiko</th><th>Kontrol</th></tr></thead>
+  <tbody>${b.rc.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div></div>
+
+ <div class="grid g2 sec">
+  <div class="panel"><h4 class="sub">Bukti portofolio tipikal</h4><ul class="bul">${b.evid.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
+  <div class="panel"><h4 class="sub">Pertanyaan yang mungkin muncul</h4><ol class="steps">${b.ask.map(a=>`<li><div>${esc(a)}</div></li>`).join('')}</ol></div>
+ </div>
+
+ <div class="sec"><div class="sec-h"><h3>Istilah yang wajib keluar dari mulut Anda</h3></div>
+  <div class="panel"><div class="gloss">${b.terms.map(t=>{
+    const d=gloss[t.toLowerCase()];
+    return `<div class="gi"><b>${esc(t)}</b><span>${esc(d||'Lihat kamus istilah pada halaman Regulasi &amp; Istilah.')}</span></div>`;
+  }).join('')}</div></div></div>
+
+ <div class="row" style="margin-top:20px">
+  <button class="btn btn-p" id="mtRP">Latih unit ini di role play</button>
+  <button class="btn btn-s" id="mtEv">Catat bukti untuk unit ini</button>
+ </div>`;
+ labelTables($('materiBody'));
+ $('mtRP').addEventListener('click',()=>{$('rpSel').value=b.id;go('roleplay');startRP();});
+ $('mtEv').addEventListener('click',()=>{go('bukti');$('evUnit').value=u.id;$('evName').focus();});
+}
+
+/* ============================================================
+   REGULASI & ISTILAH
+   ============================================================ */
+function renderReg(){
+ $('regBody').innerHTML=REGS.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="chip">${esc(r[2])}</span></td><td>${esc(r[3])}</td></tr>`).join('');
+ labelTables($('p-regulasi'));
+ renderGloss('');
+}
+function renderGloss(q){
+ q=(q||'').trim().toLowerCase();
+ const list=GLOSS.filter(g=>!q||g[0].toLowerCase().includes(q)||g[1].toLowerCase().includes(q));
+ $('glossList').innerHTML=list.map(g=>`<div class="gi"><b>${esc(g[0])}</b><span>${esc(g[1])}</span></div>`).join('')||'<div class="empty">Tidak ada istilah yang cocok.</div>';
+ $('glossCount').textContent=list.length+' dari '+GLOSS.length+' istilah';
+}
+
+/* ============================================================
+   BUKTI PORTOFOLIO
+   ============================================================ */
+function vacsChips(e){
+ return ['V','A','C','S'].map(k=>`<span class="chip ${e[k]?'good':'off'}" style="padding:2px 7px">${k}</span>`).join(' ');
+}
+function renderEv(){
+ const tb=$('evTable');
+ tb.innerHTML=S.ev.map((e,i)=>{
+  const u=UNITS.find(x=>x.id===e.unit);
+  return `<tr><td><b>${esc(e.name)}</b>${e.period?`<br><span class="mono" style="font-size:11px;color:var(--ink-3)">${esc(e.period)}</span>`:''}${e.note?`<br><span style="font-size:12px;color:var(--ink-3)">${esc(e.note)}</span>`:''}</td>
+  <td><span class="chip gold">${u?u.g:'?'}</span><br><span style="font-size:12px;color:var(--ink-2)">${u?esc(u.title):'—'}</span></td>
+  <td style="font-size:12.5px;color:var(--ink-2)">${esc(e.kuk)}</td>
+  <td style="font-size:12.5px;color:var(--ink-2)">${esc(e.role)}</td>
+  <td><div class="pill-row">${vacsChips(e)}</div></td>
+  <td><button class="btn btn-s btn-sm" data-del="${i}">Hapus</button></td></tr>`;
+ }).join('')||'<tr><td colspan="6"><div class="empty">Belum ada bukti. Mulai dari unit yang paling Anda kuasai — biasanya itu yang paling banyak jejak dokumennya.</div></td></tr>';
+ tb.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{S.ev.splice(+b.dataset.del,1);save();renderEv();}));
+ const cov=coveredUnits();
+ $('evCoverage').innerHTML=SCHEMES.map(s=>{
+  const us=UNITS.filter(u=>u.g===s.k);const c=us.filter(u=>cov.has(u.id)).length;
+  return `<div class="mrow"><span>${s.k} &middot; ${esc(s.short)}</span><b>${c}/${us.length}</b><div class="meter"><i style="width:${pct(c,us.length)}%"></i></div></div>`;
+ }).join('');
+ labelTables($('p-bukti'));
+}
+function addEv(){
+ const e={name:$('evName').value.trim(),unit:$('evUnit').value,kuk:$('evKuk').value.trim(),
+  role:$('evRole').value.trim(),period:$('evPeriod').value.trim(),note:$('evNote').value.trim(),
+  V:$('evV').checked,A:$('evA').checked,C:$('evC').checked,S:$('evS').checked};
+ if(!e.name||!e.kuk||!e.role){alert('Isi minimal nama bukti, elemen/KUK yang ditutup, dan peran pribadi Anda.');return;}
+ S.ev.push(e);save();clearEvForm();renderEv();renderBeranda();
+}
+function clearEvForm(){
+ ['evName','evKuk','evRole','evPeriod','evNote'].forEach(id=>$(id).value='');
+ ['evV','evA','evC','evS'].forEach(id=>$(id).checked=false);
+}
+function copyEv(){
+ if(!S.ev.length){alert('Belum ada bukti untuk disalin.');return;}
+ const txt=S.ev.map((e,i)=>{
+  const u=UNITS.find(x=>x.id===e.unit);
+  return `${i+1}. ${e.name}${e.period?' ('+e.period+')':''}\n   Unit  : ${u?u.g+' — '+u.title:'-'}\n   KUK   : ${e.kuk}\n   Peran : ${e.role}\n   VACS  : ${['V','A','C','S'].filter(k=>e[k]).join('')||'belum lengkap'}\n   Catatan: ${e.note||'-'}`;
+ }).join('\n\n');
+ const done=()=>{const b=$('evCopy');const o=b.textContent;b.textContent='Tersalin';setTimeout(()=>b.textContent=o,1600);};
+ try{navigator.clipboard.writeText(txt).then(done,()=>fallbackCopy(txt,done));}catch(err){fallbackCopy(txt,done);}
+}
+function fallbackCopy(txt,done){
+ try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done();}
+ catch(e){alert('Tidak dapat menyalin otomatis di peramban ini.');}
+}
+
+/* ============================================================
+   ROLE PLAY
+   ============================================================ */
+let RP=null;
+function rpOptions(){
+ return UNITS.filter(u=>!u.alias).map(u=>`<option value="${u.id}">${u.g} &middot; ${esc(u.title)}</option>`).join('');
+}
+function startRP(){
+ const id=$('rpSel').value;
+ RP={id,step:0,answers:[],finished:false};
+ renderRP();
+}
+function renderRP(){
+ const box=$('rpStage');
+ if(!RP){box.innerHTML='<div class="panel"><div class="empty">Pilih unit lalu tekan <b>Mulai sesi</b>. Satu sesi berisi enam pertanyaan dan memakan sekitar sepuluh menit.</div></div>';return;}
+ const sc=scOf(RP.id);const u=UNITS.find(x=>x.id===RP.id);
+ if(!sc){box.innerHTML='<div class="panel"><div class="empty">Skenario untuk unit ini belum tersedia.</div></div>';return;}
+ const qs=[{q:sc.open,why:'Pembuka. Asesor ingin mendengar kasus nyata dan peran pribadi Anda — bukan definisi.'}].concat(sc.probes);
+ let html=`<div class="row" style="margin-bottom:14px"><span class="chip gold">${u.g}</span><span class="chip mono">${esc(u.code)}</span><span class="chip">Pertanyaan ${Math.min(RP.step+1,qs.length)} dari ${qs.length}</span></div>`;
+
+ for(let i=0;i<RP.step;i++){
+  html+=`<div class="turn"><div class="q"><span class="who">Asesor</span><p>${esc(qs[i].q)}</p></div>
+   <div class="a"><div class="said">${esc(RP.answers[i]||'(tidak dijawab)')}</div></div></div>`;
+ }
+ if(!RP.finished){
+  const cur=qs[RP.step];
+  html+=`<div class="turn"><div class="q"><span class="who">Asesor</span><p>${esc(cur.q)}</p></div>
+   <div class="why">Yang sedang dinilai: ${esc(cur.why)}</div>
+   <div class="a"><textarea id="rpAns" placeholder="Jawab seperti Anda bicara di ruang asesmen. Gunakan kata &quot;saya&quot;."></textarea>
+   <div class="row" style="margin-top:10px">
+    <button class="btn btn-p" id="rpNext">${RP.step<qs.length-1?'Jawab &amp; lanjut':'Jawab &amp; selesaikan'}</button>
+    <button class="btn btn-s" id="rpSkip">Lewati</button>
+   </div></div></div>`;
+ }else{
+  html+=renderResult(sc,u);
+ }
+ box.innerHTML=html;
+ labelTables(box);
+ if(!RP.finished){
+  $('rpNext').addEventListener('click',()=>nextRP($('rpAns').value.trim(),qs.length));
+  $('rpSkip').addEventListener('click',()=>nextRP('',qs.length));
+  $('rpAns').focus();
+ }else{
+  const r=$('rpAgain');if(r)r.addEventListener('click',()=>{startRP();});
+ }
+}
+function nextRP(ans,total){
+ RP.answers[RP.step]=ans;RP.step++;
+ if(RP.step>=total){RP.finished=true;if(!S.done.includes(RP.id)){S.done.push(RP.id);save();renderBeranda();}}
+ renderRP();
+}
+function scoreRP(answers){
+ const text=answers.join(' \n ').toLowerCase();
+ const hasNum=/\d/.test(text);
+ const rows=RUBRIC.map(([name,kws])=>{
+  const hits=kws.filter(k=>text.includes(k)).length;
+  let s=Math.min(3,hits);
+  if(name==='Hasil terukur'&&!hasNum)s=Math.min(1,s);
+  return{name,s,hits};
+ });
+ const total=rows.reduce((a,r)=>a+r.s,0);
+ const saya=(text.match(/\bsaya\b/g)||[]).length;
+ const kami=(text.match(/\bkami\b/g)||[]).length;
+ return{rows,total,saya,kami,words:text.split(/\s+/).filter(Boolean).length};
+}
+function renderResult(sc,u){
+ const r=scoreRP(RP.answers);
+ const verdict=r.total>=19?['Kuat — bukti Anda terbaca jelas','good']:r.total>=13?['Cukup — masih ada dimensi yang perlu diperdalam','warn']:['Perlu diperkuat — asesor belum akan menganggap kompetensi ini terbukti','crit'];
+ const weak=r.rows.filter(x=>x.s<=1);
+ let out=`<div class="sec" style="margin-top:22px"><div class="sec-h"><h3>Hasil sesi</h3><span class="note">${r.words} kata &middot; rubrik delapan dimensi</span></div>
+ <div class="panel"><div class="readiness">
+  <div><div class="big">${r.total}<small>/24</small></div><div style="margin-top:6px"><span class="chip ${verdict[1]}">${esc(verdict[0])}</span></div></div>
+  <div class="mlist">
+   <div class="mrow"><span>Kata &ldquo;saya&rdquo; berbanding &ldquo;kami&rdquo;</span><b>${r.saya} : ${r.kami}</b>
+    <div class="meter"><i style="width:${r.saya+r.kami?Math.round(r.saya/(r.saya+r.kami)*100):0}%"></i></div></div>
+   <p style="font-size:12.5px;color:var(--ink-3)">${r.kami>r.saya?'Kontribusi pribadi Anda tenggelam di balik kata &ldquo;kami&rdquo;. Asesor menilai individu, bukan tim.':'Porsi kontribusi pribadi sudah terbaca. Pertahankan.'}</p>
+  </div></div></div></div>
+
+ <div class="sec"><div class="sec-h"><h3>Rubrik per dimensi</h3></div>
+ <div class="tbl"><table><thead><tr><th style="min-width:150px">Dimensi</th><th class="num" style="width:70px">Skor</th><th>Catatan</th></tr></thead><tbody>
+ ${r.rows.map(x=>`<tr><td><b>${x.name}</b></td><td class="num">${x.s} / 3</td><td style="color:var(--ink-2)">${x.s>=3?'Terbukti dan spesifik.':x.s===2?'Terbaca, tetapi masih umum. '+esc(RUBRIC_TIP[x.name]):x.s===1?'Hanya tersinggung sekilas. '+esc(RUBRIC_TIP[x.name]):'Tidak terdeteksi. '+esc(RUBRIC_TIP[x.name])}</td></tr>`).join('')}
+ <tr><th>Total</th><th class="num">${r.total} / 24</th><th>${weak.length?'Perbaiki lebih dulu: '+weak.map(w=>w.name).join(', ')+'.':'Seluruh dimensi tertutup. Ulangi dengan unit lain.'}</th></tr>
+ </tbody></table></div></div>
+
+ <div class="sec"><div class="sec-h"><h3>Jawaban model</h3><span class="note">Pembanding struktur, bukan naskah untuk dihafalkan</span></div>
+ <div class="modelbox"><div class="mh">Delapan langkah untuk ${esc(u.title)}</div>
+ ${sc.model.map(m=>`<div class="mstep"><b>${esc(m[0])}</b><span>${esc(m[1])}</span></div>`).join('')}</div>
+ <div class="call" style="margin-top:14px"><b>Cara memakainya:</b> ganti seluruh isinya dengan kasus Anda sendiri, pertahankan urutannya. Kalau satu langkah tidak bisa Anda isi dengan pengalaman nyata, di situlah bukti Anda masih berlubang.</div></div>
+
+ <div class="row" style="margin-top:18px"><button class="btn btn-p" id="rpAgain">Ulangi sesi ini</button></div>`;
+ return out;
+}
+
+/* ============================================================
+   CHECKLIST
+   ============================================================ */
+function renderChecks(){
+ const [c,t]=checkTotals();
+ $('checkGroups').innerHTML=`<div class="panel" style="margin-bottom:18px"><div class="mrow"><span>Butir yang sudah Anda centang</span><b>${c}/${t}</b><div class="meter"><i style="width:${pct(c,t)}%"></i></div></div></div>`
+ +CHECKS.map(([g,items])=>`<div class="sec" style="margin-top:18px"><div class="sec-h"><h3>${esc(g)}</h3><span class="note">${items.filter((_,i)=>S.chk[g+'|'+i]).length}/${items.length}</span></div>
+ <div class="panel">${items.map((x,i)=>`<label class="check"><input type="checkbox" data-k="${esc(g)}|${i}" ${S.chk[g+'|'+i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>`).join('');
+ $('checkGroups').querySelectorAll('input[data-k]').forEach(el=>el.addEventListener('change',()=>{
+  S.chk[el.dataset.k]=el.checked;save();renderBeranda();
+  const g=el.dataset.k.split('|')[0];
+  const grp=CHECKS.find(x=>x[0]===g);
+  const head=[...$('checkGroups').querySelectorAll('.sec-h')].find(h=>h.querySelector('h3').textContent===g);
+  if(head&&grp)head.querySelector('.note').textContent=grp[1].filter((_,i)=>S.chk[g+'|'+i]).length+'/'+grp[1].length;
+  const bar=$('checkGroups').querySelector('.meter i');const [cc,tt]=checkTotals();
+  if(bar)bar.style.width=pct(cc,tt)+'%';
+  const lbl=$('checkGroups').querySelector('.mrow b');if(lbl)lbl.textContent=cc+'/'+tt;
+ }));
+}
+
+/* ============================================================
+   THEME + INIT
+   ============================================================ */
+function initTheme(){
+ // Bawaan terang: hanya pilihan tersimpan "dark" yang membuat halaman gelap.
+ let t=null;try{t=localStorage.getItem(KEY+'.theme');}catch(e){}
+ document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');
+ $('themeBtn').addEventListener('click',()=>{
+  const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  try{localStorage.setItem(KEY+'.theme',next);}catch(e){}
+ });
+}
+function init(){
+ buildNav();
+ $('materiSel').innerHTML=unitOptions();
+ $('evUnit').innerHTML=unitOptions();
+ $('rpSel').innerHTML=rpOptions();
+ renderTabs();renderUnits();renderMateri();renderReg();renderEv();renderChecks();renderBeranda();renderRP();
+ $('materiSel').addEventListener('change',renderMateri);
+ $('glossSearch').addEventListener('input',e=>renderGloss(e.target.value));
+ $('evAdd').addEventListener('click',addEv);
+ $('evClear').addEventListener('click',clearEvForm);
+ $('evCopy').addEventListener('click',copyEv);
+ $('evReset').addEventListener('click',()=>{if(confirm('Hapus seluruh bukti yang sudah Anda catat?')){S.ev=[];save();renderEv();renderBeranda();}});
+ $('rpStart').addEventListener('click',startRP);
+ $('rpReset').addEventListener('click',()=>{RP=null;renderRP();});
+ $('burger').addEventListener('click',()=>setNav(!$('rail').classList.contains('open')));
+ $('scrim').addEventListener('click',()=>setNav(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false);});
+ initTheme();
+ go('beranda');
+ labelTables();
+}
+init();
 </script>
+
+
 </body>
 </html>
